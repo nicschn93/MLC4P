@@ -1,0 +1,91 @@
+# MLC4P-System
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![License: CERN-OHL-S-2.0](https://img.shields.io/badge/hardware-CERN--OHL--S--2.0-blue.svg)](LICENSES/CERN-OHL-S-2.0.txt)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/software-GPL--3.0--or--later-blue.svg)](LICENSES/GPL-3.0-or-later.txt)
+[![License: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
+
+> One-sentence description of the device and the scientific problem it solves.
+
+Open-source design files of the device described in the *HardwareX* article:
+
+> N. Schneider & J. Meyer *et al.*, MLC4P-System: Modular, Low-Cost 4-Point Probe Measurement System, HardwareX XX (2026) e00000. <https://doi.org/10.1016/j.ohx.XXXX.eXXXXX> *(add after acceptance)*
+
+The archived, citable release of these files is on Zenodo: <https://doi.org/10.5281/zenodo.XXXXXXX> *(add after the first release)*.
+
+![Photo of the assembled device](docs/images/overview.jpg)
+
+## Hardware at a glance
+
+Mirrors the specifications table of the article.
+
+| | |
+|---|---|
+| **Hardware name** | |
+| **Subject area** | e.g. Engineering and materials science, Energy storage |
+| **Hardware type** | e.g. Measurement device, Electrochemical cell, Sample handling |
+| **Closest commercial analog** | e.g. product name, or "No commercial analog is available" |
+| **Open source license** | CERN-OHL-S-2.0 (hardware), GPL-3.0-or-later (software), CC-BY-4.0 (documentation) |
+| **Cost of hardware** | approx. XXX EUR |
+| **Source file repository** | <https://doi.org/10.5281/zenodo.XXXXXXX> |
+| **OSHWA certification UID** | optional, delete the row if not certified |
+
+## What the device does
+
+Two to four sentences: the measurement or task, key specifications (range, resolution, speed, in SI units), and the demonstrated scientific application.
+
+## Repository content
+
+| Folder | Content |
+|---|---|
+| [`hardware/cad/`](hardware/cad) | Mechanical design: native Fusion 360 source, STEP, STL, 2D drawings |
+| [`hardware/pcb/`](hardware/pcb) | KiCad project, Gerber and drill files, schematic and layout PDFs |
+| [`software/`](software) | Firmware and host software |
+| [`bom/`](bom) | Bill of materials (`BOM.csv`) |
+| [`docs/`](docs) | Build instructions, operation instructions, validation, safety |
+| [`LICENSES/`](LICENSES) | Full license texts, scope in [`LICENSE.md`](LICENSE.md) |
+
+## Design files summary
+
+Identical to the "Design files summary" table of the article. Keep both in sync.
+
+| Design filename | File type | Open source license | Location of the file |
+|---|---|---|---|
+| `assembly.f3z` | CAD (Fusion 360 archive) | CERN-OHL-S-2.0 | [`hardware/cad/source/`](hardware/cad/source) |
+| `part_name.step` | CAD (STEP AP214) | CERN-OHL-S-2.0 | [`hardware/cad/step/`](hardware/cad/step) |
+| `part_name.stl` | 3D-print mesh | CERN-OHL-S-2.0 | [`hardware/cad/stl/`](hardware/cad/stl) |
+| `part_name.pdf` | 2D manufacturing drawing | CERN-OHL-S-2.0 | [`hardware/cad/drawings/`](hardware/cad/drawings) |
+| `board.kicad_sch`, `board.kicad_pcb`, `board.kicad_pro` | KiCad project | CERN-OHL-S-2.0 | [`hardware/pcb/kicad/`](hardware/pcb/kicad) |
+| `board_rev1_gerber.zip` | Gerber and drill files | CERN-OHL-S-2.0 | [`hardware/pcb/gerber/`](hardware/pcb/gerber) |
+| `firmware.ino` | Firmware source | GPL-3.0-or-later | [`software/firmware/`](software/firmware) |
+| `acquisition.py` | Host software | GPL-3.0-or-later | [`software/host/`](software/host) |
+| `BOM.csv` | Bill of materials | CC-BY-4.0 | [`bom/`](bom) |
+| `build_instructions.md` and other documents | Documentation | CC-BY-4.0 | [`docs/`](docs) |
+
+*Replace the example rows with the actual files and delete rows that do not apply.*
+
+## Quick start
+
+1. Order the parts listed in [`bom/BOM.csv`](bom/BOM.csv).
+2. Manufacture the mechanical parts and PCBs from the files in [`hardware/`](hardware).
+3. Assemble the device following [`docs/build_instructions.md`](docs/build_instructions.md).
+4. Flash the firmware and install the host software, see [`software/README.md`](software/README.md).
+5. Verify the build with [`docs/validation.md`](docs/validation.md) and operate it with [`docs/operation_instructions.md`](docs/operation_instructions.md).
+
+Read [`docs/safety.md`](docs/safety.md) before powering the device.
+
+## Versions
+
+The repository follows [Semantic Versioning](https://semver.org). The files described in the article are release `v1.0.0`, archived on Zenodo. The `main` branch may contain later improvements that the article does not describe. Changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
+
+## Licenses
+
+Hardware, software and documentation are licensed separately, see [`LICENSE.md`](LICENSE.md).
+
+## How to cite
+
+Please cite the article and, where you reuse the design files, the Zenodo archive. [`CITATION.cff`](CITATION.cff) holds the metadata, GitHub offers it under "Cite this repository".
+
+## Contact
+
+Corresponding author: Name, institution, email. For questions and bug reports please open a GitHub issue.

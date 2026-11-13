@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this hardware or software, please cite the HardwareX article and this repository."
+title: "MLC4P-System: Modular, Low-Cost 4-Point Probe Measurement System"
+version: 1.0.0
+date-released: 2026-11-13
+type: software
+authors:
+  - family-names: "Schneider"
+    given-names: "Nicolas"
+    affiliation: "Institute for Photovoltaics (IPV), University of Stuttgart, Pfaffenwaldring 47, 70569 Stuttgart, Germany"
+    # orcid: "https://orcid.org/0009-0006-6190-4830"
+  - family-names: "Meyer"
+    given-names: "Jens"
+    affiliation: "Institute for Photovoltaics (IPV), University of Stuttgart, Pfaffenwaldring 47, 70569 Stuttgart, Germany"
+    # orcid: "https://orcid.org/0009-0001-9798-3052"
+  - family-names: "Fill"
+    given-names: "Alexander"
+    affiliation: "Institute for Photovoltaics (IPV), University of Stuttgart, Pfaffenwaldring 47, 70569 Stuttgart, Germany"
+    # orcid: "https://orcid.org/0000-0002-2414-8750"
+  - family-names: "Birke"
+    given-names: "Peter"
+    affiliation: "Institute for Photovoltaics (IPV), University of Stuttgart, Pfaffenwaldring 47, 70569 Stuttgart, Germany"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+repository-code: "https://github.com/nicschn93/PROJECT-NAME"
+license: CERN-OHL-S-2.0
+keywords:
+  - open hardware
+  - HardwareX
+# Fill in after the first Zenodo release / after acceptance:
+# doi: 10.5281/zenodo.XXXXXXX
+# preferred-citation:
+#   type: article
+#   authors:
+#     - family-names: "Schneider"
+#       given-names: "Nicolas"
+#   title: "MLC4P-System: Modular, Low-Cost 4-Point Probe Measurement Syste"
+#   journal: "HardwareX"
+#   year: 2026
+#   volume: XX
+#   pages: e00000
+#   doi: 10.1016/j.ohx.XXXX.eXXXXX
