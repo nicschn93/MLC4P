@@ -1,0 +1,54 @@
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editors / IDEs ---
+.vscode/
+.idea/
+*.swp
+
+# --- KiCad (user-specific and generated files) ---
+*-backups/
+*.kicad_prl
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.kicad_pro-bak
+*.bak
+*.lck
+~*.lck
+_autosave-*
+fp-info-cache
+\#auto_saved_files#
+hardware/pcb/kicad/**/production/
+
+# --- CAD temp files ---
+# Fusion 360 keeps the working model in the cloud: commit exported .f3z and STEP files only.
+*.f3d.bak
+*.FCBak
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+.pytest_cache/
+
+# --- Firmware build output (keep deliberate releases) ---
+.pio/
+build/
+*.elf
+*.hex
+*.bin
+!software/firmware/release/*.hex
+!software/firmware/release/*.bin
+
+# --- Local data and logs (publish raw data on Zenodo, not in git) ---
+/data/
+*.log
+
+# --- Secrets / local config ---
+.env
+*.local
