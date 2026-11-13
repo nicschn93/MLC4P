@@ -1,0 +1,34 @@
+* text=auto
+
+# Text sources
+*.md text
+*.py text eol=lf
+*.ino text
+*.c text
+*.h text
+*.cpp text
+*.csv text
+*.cff text
+*.yml text
+*.kicad_sch text
+*.kicad_pcb text
+*.kicad_pro text
+*.kicad_sym text
+*.kicad_mod text
+
+# Binary
+*.step binary
+*.stp binary
+*.f3d binary
+*.f3z binary
+*.stl binary
+*.zip binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tif binary
+*.tiff binary
+
+# NOTE: Git LFS is intentionally not used. Zenodo's GitHub integration archives
+# only the plain git tree, LFS files would be missing from the archived release.
