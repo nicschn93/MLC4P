@@ -8,7 +8,7 @@ This repository uses separate licenses for hardware, software and documentation,
 | Software | `software/` | MIT License | `MIT` |
 | Documentation, BOM, images | `docs/`, `bom/`, `README.md` | Creative Commons Attribution 4.0 | `CC-BY-4.0` |
 
-Copyright (c) 2026 Nicolas Schneider, Jens Meyer, Alexander Fill, Kai Peter Birke; University of Stuttgart, Institute for Photovoltaics (IPV) - Chair for Electrical Energy Storage Systems.
+Copyright (c) 2026 Nicolas Schneider, Jens Meyer; University of Stuttgart, Institute for Photovoltaics (IPV) - Chair for Electrical Energy Storage Systems.
 
 Software (`software/`): Copyright (c) 2026 Nicolas Schneider, Jens Meyer; University of Stuttgart, Institute for Photovoltaics (IPV) - Chair for Electrical Energy Storage Systems.
 
