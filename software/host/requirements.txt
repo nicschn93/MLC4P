@@ -1,0 +1,15 @@
+# Python dependencies for 4-Point Probe Web UI
+# Installation: pip install -r requirements.txt
+#
+# WICHTIG: smbus und rpi-lgpio kommen über apt (siehe setup.sh / README),
+# nicht über pip — wegen Hardware-Anbindung und Pi-spezifischen Build-Optionen.
+# Daher hier nur die Web-Stack-Dependencies.
+
+# Web framework
+fastapi>=0.115,<1.0
+
+# ASGI server with WebSocket + uvloop support
+uvicorn[standard]>=0.30,<1.0
+
+# Pydantic kommt mit FastAPI mit, hier nur als explizite Sicherung
+pydantic>=2.0,<3.0

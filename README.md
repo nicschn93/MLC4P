@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
 [![License: CERN-OHL-S-2.0](https://img.shields.io/badge/hardware-CERN--OHL--S--2.0-blue.svg)](LICENSES/CERN-OHL-S-2.0.txt)
-[![License: GPL-3.0-or-later](https://img.shields.io/badge/software-GPL--3.0--or--later-blue.svg)](LICENSES/GPL-3.0-or-later.txt)
+[![License: MIT](https://img.shields.io/badge/software-MIT-blue.svg)](LICENSES/MIT.txt)
 [![License: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 
 > One-sentence description of the device and the scientific problem it solves.
@@ -25,7 +25,7 @@ Mirrors the specifications table of the article.
 | **Subject area** | e.g. Engineering and materials science, Energy storage |
 | **Hardware type** | e.g. Measurement device, Electrochemical cell, Sample handling |
 | **Closest commercial analog** | e.g. product name, or "No commercial analog is available" |
-| **Open source license** | CERN-OHL-S-2.0 (hardware), GPL-3.0-or-later (software), CC-BY-4.0 (documentation) |
+| **Open source license** | CERN-OHL-S-2.0 (hardware), MIT (software), CC-BY-4.0 (documentation) |
 | **Cost of hardware** | approx. XXX EUR |
 | **Source file repository** | <https://doi.org/10.5281/zenodo.XXXXXXX> |
 | **OSHWA certification UID** | optional, delete the row if not certified |
@@ -57,8 +57,8 @@ Identical to the "Design files summary" table of the article. Keep both in sync.
 | `part_name.pdf` | 2D manufacturing drawing | CERN-OHL-S-2.0 | [`hardware/cad/drawings/`](hardware/cad/drawings) |
 | `board.kicad_sch`, `board.kicad_pcb`, `board.kicad_pro` | KiCad project | CERN-OHL-S-2.0 | [`hardware/pcb/kicad/`](hardware/pcb/kicad) |
 | `board_rev1_gerber.zip` | Gerber and drill files | CERN-OHL-S-2.0 | [`hardware/pcb/gerber/`](hardware/pcb/gerber) |
-| `firmware.ino` | Firmware source | GPL-3.0-or-later | [`software/firmware/`](software/firmware) |
-| `acquisition.py` | Host software | GPL-3.0-or-later | [`software/host/`](software/host) |
+| `4pt_web_v4.py` | Measurement software (Python, FastAPI web UI) | MIT | [`software/host/`](software/host) |
+| `setup.sh`, `install-autostart.sh`, `requirements.txt` | Installation scripts and Python dependencies | MIT | [`software/host/`](software/host) |
 | `BOM.csv` | Bill of materials | CC-BY-4.0 | [`bom/`](bom) |
 | `build_instructions.md` and other documents | Documentation | CC-BY-4.0 | [`docs/`](docs) |
 
@@ -69,7 +69,7 @@ Identical to the "Design files summary" table of the article. Keep both in sync.
 1. Order the parts listed in [`bom/BOM.csv`](bom/BOM.csv).
 2. Manufacture the mechanical parts and PCBs from the files in [`hardware/`](hardware).
 3. Assemble the device following [`docs/build_instructions.md`](docs/build_instructions.md).
-4. Flash the firmware and install the host software, see [`software/README.md`](software/README.md).
+4. Install the measurement software on the Raspberry Pi 5, see [`software/README.md`](software/README.md).
 5. Verify the build with [`docs/validation.md`](docs/validation.md) and operate it with [`docs/operation_instructions.md`](docs/operation_instructions.md).
 
 Read [`docs/safety.md`](docs/safety.md) before powering the device.
