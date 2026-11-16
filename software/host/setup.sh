@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Nicolas Schneider, Jens Meyer; University of Stuttgart, Institute for Photovoltaics (IPV) - Chair for Electrical Energy Storage Systems
 #
 # setup.sh
 # --------
@@ -28,7 +30,7 @@ set -euo pipefail
 # --------------------------------------------------
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VENV_DIR="${VENV_DIR:-${HOME}/4pt-venv}"
-CHARTJS_VERSION="${CHARTJS_VERSION:-4.5.1}"
+CHARTJS_VERSION="${CHARTJS_VERSION:-4.4.1}"   # getestete Version, nicht ohne Test ändern
 CHARTJS_URL="https://cdn.jsdelivr.net/npm/chart.js@${CHARTJS_VERSION}/dist/chart.umd.min.js"
 APP_SCRIPT="${APP_SCRIPT:-4pt_web_v4.py}"
 # I²C-Takt: 400 kHz (ADS1115 Fast Mode) für mehr Wandlungen pro Messfenster;

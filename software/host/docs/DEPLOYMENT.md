@@ -52,7 +52,7 @@ Was passiert:
   100 kHz). Fehlerhafte I²C-Einträge werden dabei repariert; nur diesen Schritt
   ausführen: `./setup.sh --i2c-only`
 - User in Gruppen `gpio` und `i2c` aufgenommen
-- Chart.js 4.5.1 nach `static/chart.umd.min.js` heruntergeladen
+- Chart.js 4.4.1 nach `static/chart.umd.min.js` heruntergeladen
 - `i2cdetect` Sanity-Check für ADS1115
 
 Falls neue Gruppen gesetzt wurden oder I²C neu aktiviert wurde:

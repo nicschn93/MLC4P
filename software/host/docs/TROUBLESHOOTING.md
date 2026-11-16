@@ -209,7 +209,7 @@ GET http://<pi-ip>:8000/static/chart.umd.min.js 404 Not Found
 cd ~/4pt
 mkdir -p static
 wget -O static/chart.umd.min.js \
-    https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js
+    https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js
 sudo systemctl restart 4pt-web
 ```
 

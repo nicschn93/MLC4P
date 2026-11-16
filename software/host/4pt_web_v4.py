@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Nicolas Schneider, Jens Meyer; University of Stuttgart, Institute for Photovoltaics (IPV) - Chair for Electrical Energy Storage Systems
 """
 MLC4P-System — Messsoftware (Web UI), Version 4.1
 ==================================================
@@ -2140,7 +2142,7 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 if not os.path.exists(os.path.join(STATIC_DIR, "chart.umd.min.js")):
     print("=" * 60)
     print("⚠  Chart.js nicht in static/ gefunden. Einmalig herunterladen:")
-    print("   wget -O static/chart.umd.min.js https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js")
+    print("   wget -O static/chart.umd.min.js https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js")
     print("=" * 60)
 
 

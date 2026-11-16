@@ -7,7 +7,7 @@ unter `/static/...` ausgeliefert werden.
 
 | Datei                  | Quelle                                                              | Zweck             |
 |------------------------|---------------------------------------------------------------------|-------------------|
-| `chart.umd.min.js`     | [Chart.js 4.5.1](https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/) | Live-Plot-Library |
+| `chart.umd.min.js`     | [Chart.js 4.4.1](https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/) | Live-Plot-Library |
 
 ## Warum nicht im Git-Repo?
 
@@ -21,5 +21,5 @@ die Datei aus dem `.gitignore` entfernen und einchecken.
 
 ```bash
 wget -O chart.umd.min.js \
-    https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js
+    https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js
 ```

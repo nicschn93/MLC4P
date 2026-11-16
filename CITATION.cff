@@ -22,7 +22,10 @@ authors:
     affiliation: "Institute for Photovoltaics (IPV), University of Stuttgart, Pfaffenwaldring 47, 70569 Stuttgart, Germany"
     # orcid: "https://orcid.org/0000-0000-0000-0000"
 repository-code: "https://github.com/nicschn93/MLC4P/"
-license: CERN-OHL-S-2.0
+license:
+  - CERN-OHL-S-2.0
+  - MIT
+  - CC-BY-4.0
 keywords:
   - open hardware
   - HardwareX

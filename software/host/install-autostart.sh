@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Nicolas Schneider, Jens Meyer; University of Stuttgart, Institute for Photovoltaics (IPV) - Chair for Electrical Energy Storage Systems
 #
 # install-autostart.sh
 # --------------------
@@ -87,7 +89,7 @@ if [[ ! -f "${APP_DIR}/static/chart.umd.min.js" ]]; then
     warn "Chart.js fehlt in ${APP_DIR}/static/"
     warn "→ Frontend wird ohne Plots laden. Nachträglich runterladen:"
     warn "   wget -O ${APP_DIR}/static/chart.umd.min.js \\"
-    warn "     https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"
+    warn "     https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
 else
     ok "Chart.js vorhanden"
 fi

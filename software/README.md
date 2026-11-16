@@ -10,12 +10,14 @@ on the Raspberry Pi 5.
 | [`host/docs/`](host/docs) | API reference, deployment, hardware wiring, troubleshooting |
 | [`host/legacy/`](host/legacy) | Earlier software versions (v2, v3), kept for traceability |
 
-All software: `GPL-3.0-or-later`. Add an SPDX header to each source file:
+All software is licensed under the [MIT License](../LICENSES/MIT.txt). Each source file carries an SPDX header:
 
 ```python
-# SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (c) YEAR Author Name(s)
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Nicolas Schneider, Jens Meyer; University of Stuttgart, Institute for Photovoltaics (IPV) - Chair for Electrical Energy Storage Systems
 ```
+
+Third-party components (e.g. Chart.js 4.4.1, MIT) keep their own licenses, see [`docs/third_party.md`](../docs/third_party.md).
 
 ## Installation
 
