@@ -129,10 +129,10 @@ Checkliste:
    # Wenn leer: sudo usermod -aG i2c $USER && einmal aus/einloggen
    ```
 
-## iPhone-Hotspot wird nicht gefunden
+## Smartphone-Hotspot (iPhone) wird nicht gefunden
 
 ```
-Error: No network with SSID 'iPhone von Nicolas' found.
+Error: No network with SSID '<Hotspot-Name>' found.
 ```
 
 **Lösungen, in Reihenfolge:**
@@ -144,7 +144,7 @@ Error: No network with SSID 'iPhone von Nicolas' found.
    nicht zwischendurch schläft):
    ```bash
    sudo nmcli device wifi rescan && sleep 3 && \
-       sudo nmcli device wifi connect "iPhone von Nicolas" password "..."
+       sudo nmcli device wifi connect "<Hotspot-Name>" password "<Passwort>"
    ```
 
 3. **5-GHz-Problem:** iPhone-Hotspot ist default 5 GHz, Pi 3/Zero 2 W können
