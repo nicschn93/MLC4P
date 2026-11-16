@@ -52,3 +52,15 @@ build/
 # --- Secrets / local config ---
 .env
 *.local
+
+# --- Measurement software: device-specific runtime files (created on the Raspberry Pi) ---
+software/host/calibration*.json
+software/host/settings.json
+software/host/profiles.json
+software/host/validation_results.json
+software/host/*.tmp
+software/host/measurement*.csv
+software/host/series_*.csv
+software/host/series_*_summary.txt
+# Chart.js is downloaded by setup.sh (third-party library, see software/host/static/README.md)
+software/host/static/chart.umd.min.js

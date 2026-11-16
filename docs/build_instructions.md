@@ -20,9 +20,9 @@ Step-by-step assembly so that a person with the listed tools can reproduce the d
 2. Solder components according to `hardware/pcb/pdf/assembly_*.pdf` and `bom/BOM.csv`.
 3. Check: no shorts between supply rails before first power-up.
 
-## 3. Firmware
+## 3. Software
 
-Flash `software/firmware/…`, see [`software/README.md`](../software/README.md).
+No firmware needs to be flashed. Install the measurement software on the Raspberry Pi 5 (`software/host/setup.sh`), see [`software/README.md`](../software/README.md).
 
 ## 4. Final assembly
 
