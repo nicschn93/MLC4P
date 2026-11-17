@@ -38,7 +38,7 @@ Two to four sentences: the measurement or task, key specifications (range, resol
 
 | Folder | Content |
 |---|---|
-| [`hardware/cad/`](hardware/cad) | Mechanical design: native Fusion 360 source, STEP, STL, 2D drawings |
+| [`hardware/cad/`](hardware/cad) | Mechanical design of the enclosure and the probe head: STEP and STL |
 | [`hardware/pcb/`](hardware/pcb) | KiCad project, Gerber and drill files, schematic and layout PDFs |
 | [`software/`](software) | Firmware and host software |
 | [`bom/`](bom) | Bill of materials (`BOM.csv`) |
@@ -51,10 +51,10 @@ Identical to the "Design files summary" table of the article. Keep both in sync.
 
 | Design filename | File type | Open source license | Location of the file |
 |---|---|---|---|
-| `assembly.f3z` | CAD (Fusion 360 archive) | CERN-OHL-S-2.0 | [`hardware/cad/source/`](hardware/cad/source) |
-| `part_name.step` | CAD (STEP AP214) | CERN-OHL-S-2.0 | [`hardware/cad/step/`](hardware/cad/step) |
-| `part_name.stl` | 3D-print mesh | CERN-OHL-S-2.0 | [`hardware/cad/stl/`](hardware/cad/stl) |
-| `part_name.pdf` | 2D manufacturing drawing | CERN-OHL-S-2.0 | [`hardware/cad/drawings/`](hardware/cad/drawings) |
+| `MLC4P_device_body.step`, `MLC4P_device_lid.step` | Enclosure CAD (STEP AP214) | CERN-OHL-S-2.0 | [`hardware/cad/step/`](hardware/cad/step) |
+| `MLC4P_device_body.stl`, `MLC4P_device_lid.stl` | Enclosure, 3D-print meshes | CERN-OHL-S-2.0 | [`hardware/cad/stl/`](hardware/cad/stl) |
+| `MLC4P_probe_head_part_1.step`, `MLC4P_probe_head_part_2.step`, `MLC4P_probe_head_pin_plate.step` | Probe head CAD (STEP AP214) | CERN-OHL-S-2.0 | [`hardware/cad/step/`](hardware/cad/step) |
+| `MLC4P_probe_head_part_1.stl`, `MLC4P_probe_head_part_2.stl`, `MLC4P_probe_head_pin_plate.stl` | Probe head, 3D-print meshes | CERN-OHL-S-2.0 | [`hardware/cad/stl/`](hardware/cad/stl) |
 | `MLC4P.kicad_sch`, `MLC4P.kicad_pcb`, `MLC4P.kicad_pro` | KiCad 9 project of the measurement PCB | CERN-OHL-S-2.0 | [`hardware/pcb/kicad/`](hardware/pcb/kicad) |
 | `4-pt-measurement.zip`, `jlcpcb_bom.csv`, `jlcpcb_positions.csv` | Gerber and drill files, assembly BOM and pick-and-place file | CERN-OHL-S-2.0 | [`hardware/pcb/gerber/`](hardware/pcb/gerber) |
 | `MLC4P_circuit-diagram.pdf`, `MLC4P_pcb_layout.pdf` | Schematic and layout drawings | CERN-OHL-S-2.0 | [`hardware/pcb/pdf/`](hardware/pcb/pdf) |
@@ -64,8 +64,6 @@ Identical to the "Design files summary" table of the article. Keep both in sync.
 | `BOM.csv` | Bill of materials | CC-BY-4.0 | [`bom/`](bom) |
 | `setup.md` | Raspberry Pi setup guide (headless via SSH or with monitor and keyboard) | CC-BY-4.0 | [`docs/`](docs) |
 | `build_instructions.md` and other documents | Documentation | CC-BY-4.0 | [`docs/`](docs) |
-
-*Replace the example rows with the actual files and delete rows that do not apply.*
 
 ## Quick start
 

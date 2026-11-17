@@ -2,16 +2,24 @@
 
 | Folder | Content | Format |
 |---|---|---|
-| `source/` | Editable native design (Autodesk Fusion 360 archive) | `.f3z` (preferred over `.f3d`, includes references) |
-| `step/` | Neutral exchange format for each part and the assembly | `.step` (AP214) |
-| `stl/` | Print-ready meshes, one file per printed part | `.stl` |
-| `drawings/` | 2D drawings with dimensions and tolerances for machined parts | `.pdf`, `.dxf` for laser cutting |
+| `step/` | Neutral exchange format for each part, for modification in any CAD software | `.step` (AP214) |
+| `stl/` | Print-ready meshes, one file per printed part | `.stl` (binary) |
+
+## Parts
+
+| Part | STEP | STL | Outer dimensions |
+|---|---|---|---|
+| Enclosure, body | [`MLC4P_device_body.step`](step/MLC4P_device_body.step) | [`MLC4P_device_body.stl`](stl/MLC4P_device_body.stl) | 110 × 75 × 55 mm |
+| Enclosure, lid | [`MLC4P_device_lid.step`](step/MLC4P_device_lid.step) | [`MLC4P_device_lid.stl`](stl/MLC4P_device_lid.stl) | 110 × 75 × 4 mm |
+| Probe head, housing half 1 | [`MLC4P_probe_head_part_1.step`](step/MLC4P_probe_head_part_1.step) | [`MLC4P_probe_head_part_1.stl`](stl/MLC4P_probe_head_part_1.stl) | half cylinder, Ø 45 × 30 mm |
+| Probe head, housing half 2 | [`MLC4P_probe_head_part_2.step`](step/MLC4P_probe_head_part_2.step) | [`MLC4P_probe_head_part_2.stl`](stl/MLC4P_probe_head_part_2.stl) | half cylinder, Ø 45 × 30 mm |
+| Probe head, pin holder plate | [`MLC4P_probe_head_pin_plate.step`](step/MLC4P_probe_head_pin_plate.step) | [`MLC4P_probe_head_pin_plate.stl`](stl/MLC4P_probe_head_pin_plate.stl) | 20 × 14 × 2 mm, four Ø 1.1 mm holes |
+
+The probe head parts share one coordinate system, so they are in their assembled position when imported together.
 
 ## Conventions
 
-- One file per part, English names, `lowercase_with_underscores`, no spaces: `housing_top.step`.
-- Assembly file: `assembly.f3z` / `assembly.step`.
-- Add the revision to the file header or title block, not to the file name. Git tags carry the version.
+- One file per part, the same base name for the STEP and the STL file.
 - Units: mm.
-- Always provide the STEP export, so that the design can be opened without Fusion 360.
+- Add the revision to the file header or title block, not to the file name. Git tags carry the version.
 - Print settings and material for each printed part go into [`docs/build_instructions.md`](../../docs/build_instructions.md).
