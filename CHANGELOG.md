@@ -12,6 +12,10 @@ All notable changes to the design files. Format based on [Keep a Changelog](http
 - Software licensed under MIT (`LICENSES/MIT.txt`, SPDX headers in all source files); third-party components listed in `docs/third_party.md`.
 - Chart.js pinned to the tested version 4.4.1 in `setup.sh` and the documentation.
 - `.gitignore` rules for device-specific runtime files (calibration, settings, measurement data) and the downloaded Chart.js library.
+- PCB design files (`hardware/pcb/`): KiCad 9 project, Gerber and drill files with JLCPCB assembly files,
+  schematic and layout PDFs, STEP model of the assembled board.
+- Raspberry Pi setup guide `docs/setup.md` (headless via SSH or with monitor and keyboard, static LAN address,
+  Wi-Fi hotspot, troubleshooting).
 
 ## [1.0.0] - YYYY-MM-DD
 

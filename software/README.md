@@ -21,9 +21,9 @@ Third-party components (e.g. Chart.js 4.4.1, MIT) keep their own licenses, see [
 
 ## Installation
 
-Tested on Raspberry Pi OS (Bookworm) on a Raspberry Pi 5, Python 3.11+.
-Dependencies: [`host/requirements.txt`](host/requirements.txt). Full instructions
-(German): [`host/README.md`](host/README.md) and [`host/docs/DEPLOYMENT.md`](host/docs/DEPLOYMENT.md).
+The complete setup of the Raspberry Pi 5, from flashing the microSD card to the Wi-Fi hotspot, is described in
+[`docs/setup.md`](../docs/setup.md) (headless via SSH or with monitor and keyboard). Short version for an already
+configured Raspberry Pi with internet access:
 
 ```bash
 cd ~
@@ -37,6 +37,10 @@ sudo ./install-autostart.sh           # optional: systemd service, starts on boo
 Device-specific runtime files (`calibration.json`, `settings.json`, `profiles.json`,
 `validation_results.json`, measurement CSVs) are created on the device and are not
 tracked (see the root [`.gitignore`](../.gitignore)).
+
+Dependencies: [`host/requirements.txt`](host/requirements.txt). Developer notes (German):
+[`host/README.md`](host/README.md), [`host/docs/DEPLOYMENT.md`](host/docs/DEPLOYMENT.md) and
+[`host/docs/TROUBLESHOOTING.md`](host/docs/TROUBLESHOOTING.md).
 
 ## Usage
 
