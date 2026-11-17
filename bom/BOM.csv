@@ -9,8 +9,8 @@ J1,"LEMO 0B 4-pin circular socket (female), 10 mm, front-panel mount, 4 A, IP50"
 P1,"LEMO 0B 4-pin circular plug (male), cable mount",1,35.41,35.41,"Mouser Electronics, Mouser No. 736-FGG0B304CYCD42Z",Metal
 P2–P3,"RS PRO YE-139X DIN plug, 4-pin, straight, bayonet, 100 V ac, 4 A",2,5.92,11.84,"RS Components, RS No. 491-015",Metal
 –,"Hirschmann Test & Measurement alligator clip, stainless steel, 10 mm, black (pack)",2 packs,8.98,17.96,"RS Components, RS No. 155-9569",Metal
-–,Gold-plated spring-loaded probe pins,4,1.15,4.60,"Conrad Electronic, Order No. 736519",Metal
+–,"Spring-loaded precision test probe 1015-D-0.7N-AU-0.65C (gold-plated, Ø 1.37 mm, 25.4 mm)",4,1.50,6.00,"Conrad Electronic, Order No. 736519",Metal
 PCB1,Measurement PCB,1,10.91,10.91,"JLCPCB, incl. SMT assembly (min. order 5 boards)",Composite
 –,PLA filament (enclosure and probe head),87.7 g,20 EUR/kg,1.75,"Generic PLA filament, 1.75 mm, any supplier",Polymer
-–,"Raspberry Pi USB-C power supply, 5.1–20 V, 45 W, USB-PD",1,12.02,12.02,"Reichelt Elektronik, Order No. 398641",Non-specific
-Total,,,,213.41,,
+–,"Official Raspberry Pi 27 W USB-C power supply (5.1 V / 5 A, USB-PD), white",1,10.42,10.42,"BerryBase, Order No. RPI5NT5AW",Non-specific
+Total,,,,213.21,,
