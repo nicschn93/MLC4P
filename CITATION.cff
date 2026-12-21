@@ -1,6 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this hardware or software, please cite the HardwareX article and this repository."
 title: "MLC4P-System: Modular, Low-Cost 4-Point Probe Measurement System"
+abstract: "Four-point probe measurements are the usual way to determine the sheet resistance and conductivity of thin films and are therefore also well suited for battery electrodes. 
+Commercial systems, however, start at around 2,500 €, are built as stationary laboratory stations and are difficult to adapt to new sample types. This rules them out where the sample 
+cannot be brought to the instrument, for example air-sensitive battery materials inside a glovebox. The MLC4P-System is an open-source, low-cost alternative built around a Raspberry Pi 
+and a custom measurement board. It was validated in three steps: with reference resistors against a high-precision multimeter, in a cross-validation with a commercial four-point probe on 
+transparent conductive oxide films, and on three free-standing zinc–manganese dioxide battery electrodes. The custom electronics stayed within 4.5 % of the commercial reference, and the 
+remaining deviations of the complete system came mainly from the custom probe head. The complete system costs approximately 216 € (excl. VAT). Instead of a regulated current source, 
+it measures the current through switchable shunt resistors, which keeps the electronics simple and inexpensive. Interchangeable probe heads connect through a standard circular connector, 
+and a browser interface over Wi-Fi handles measurement, geometry correction and data export, so the unit can be moved between laboratories and run inside a glovebox without a cable feedthrough."
 version: 1.0.0
 date-released: 2026-11-13  # set to the date of the v1.0.0 release
 type: software
@@ -8,19 +16,19 @@ authors:
   - family-names: "Schneider"
     given-names: "Nicolas"
     affiliation: "Institute for Photovoltaics (IPV), University of Stuttgart, Pfaffenwaldring 47, 70569 Stuttgart, Germany"
-    # orcid: "https://orcid.org/0009-0006-6190-4830"
+    orcid: "https://orcid.org/0009-0006-6190-4830"
   - family-names: "Meyer"
     given-names: "Jens"
     affiliation: "Institute for Photovoltaics (IPV), University of Stuttgart, Pfaffenwaldring 47, 70569 Stuttgart, Germany"
-    # orcid: "https://orcid.org/0009-0001-9798-3052"
+    orcid: "https://orcid.org/0009-0001-9798-3052"
   - family-names: "Fill"
     given-names: "Alexander"
     affiliation: "Institute for Photovoltaics (IPV), University of Stuttgart, Pfaffenwaldring 47, 70569 Stuttgart, Germany"
-    # orcid: "https://orcid.org/0000-0002-2414-8750"
+    orcid: "https://orcid.org/0000-0002-2414-8750"
   - family-names: "Birke"
     given-names: "Kai Peter"
     affiliation: "Institute for Photovoltaics (IPV), University of Stuttgart, Pfaffenwaldring 47, 70569 Stuttgart, Germany"
-    # orcid: "https://orcid.org/0000-0002-9679-2369"
+    orcid: "https://orcid.org/0000-0002-9679-2369"
 repository-code: "https://github.com/nicschn93/MLC4P/"
 license:
   - CERN-OHL-S-2.0
