@@ -2,6 +2,8 @@
 
 Assembly of the MLC4P-System from the parts in [`bom/BOM.csv`](../bom/BOM.csv). Corresponds to the "Build instructions" section of the article.
 
+Not included in the BOM and its total cost: a microSD card (≥ 16 GB) for the operating system of the Raspberry Pi, see [`setup.md`](setup.md).
+
 ## Required tools
 
 | Tool | Purpose |
