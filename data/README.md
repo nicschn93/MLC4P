@@ -41,6 +41,7 @@ Notes on the files:
 - `E1/series_20261030_204314.csv` was exported as `…_run1.csv`; it was renamed without changing its content.
 - A second export of `E1/series_20261030_205148.csv` under another name was identical and has been left out.
 - A 10 s series of E2 (20261030_212121, marked as not to be used) and a series of E3 (20261030_213808) are not part of the evaluation in the article and are not included.
+- Line endings of the CSV files were normalised to LF by the repository settings; the content is unchanged.
 - The Raspberry Pi has no real-time clock; the time stamps are those of the device clock on the measurement day.
 
 **Commercial readings.** The spreadsheet lists ten readings per cathode. The instrument displays either the four-wire resistance V/I or the sheet resistance 4.532·V/I, and the spreadsheet column names do not always match the displayed quantity. `commercial_readings.csv` therefore assigns the quantity from the magnitude of the value (`displayed_quantity`) and converts all readings to `V_over_I_Ohm`. Consecutive readings form pairs with the same value within rounding (column `placement`, inferred from this pairing): the ten readings correspond to five placements of the probe head, each read twice.
