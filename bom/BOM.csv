@@ -1,16 +1,17 @@
 Designator,Component,Number,Cost per unit excl. VAT (EUR),Total cost excl. VAT (EUR),Source of materials,Material type
-U1,"Raspberry Pi 5 single-board computer, 2 GB RAM (SC1110)",1,73.10,73.10,"Conrad Electronic, Order No. 3306027",Semiconductor
+SBC1,"Raspberry Pi 5 single-board computer, 2 GB RAM (SC1110)",1,73.10,73.10,"Conrad Electronic, Order No. 3306027",Semiconductor
 FAN1,Raspberry Pi 5 Active Cooler,1,4.66,4.66,"Reichelt Elektronik, Order No. 360116",Non-specific
 FAN2,"Joy-iT fan, 30 × 30 × 10 mm, 5 V, with Dupont connector",1,2.48,2.48,"Reichelt Elektronik, Order No. 253650",Non-specific
 W1,"Jumper wires, female–female, 10 cm, 3 × 40 pieces",1,4.66,4.66,"Reichelt Elektronik, Order No. 280594",Metal
 H1,"Standoff kit, M2.5, 380 pieces, black (for mounting the Raspberry Pi and the PCB)",1,14.62,14.62,"Reichelt Elektronik, Order No. 291439",Polymer
 H2,"Socket head cap screw DIN 912, M4 × 30, head turned off",4,0.20,0.80,"Reichelt Elektronik, Order No. 377465",Metal
-J1,"LEMO 0B 4-pin circular socket (female), 10 mm, front-panel mount, 4 A, IP50",1,18.60,18.60,"RS Components, RS No. 130-5570",Metal
+X1,"LEMO 0B 4-pin circular socket (female), 10 mm, front-panel mount, 4 A, IP50",1,18.60,18.60,"RS Components, RS No. 130-5570",Metal
 P1,"LEMO 0B 4-pin circular plug (male), cable mount",1,35.41,35.41,"Mouser Electronics, Mouser No. 736-FGG0B304CYCD42Z",Metal
 P2–P3,"RS PRO YE-139X DIN plug, 4-pin, straight, bayonet, 100 V ac, 4 A",2,5.92,11.84,"RS Components, RS No. 491-015",Metal
 –,"Hirschmann Test & Measurement alligator clip, stainless steel, 10 mm, black (pack)",2 packs,8.98,17.96,"RS Components, RS No. 155-9569",Metal
 –,"Spring-loaded precision test probe 1015-D-0.7N-AU-0.65C (gold-plated, Ø 1.37 mm, 25.4 mm)",4,1.50,6.00,"Conrad Electronic, Order No. 736519",Metal
-PCB1,Measurement PCB,1,10.91,10.91,"JLCPCB, incl. SMT assembly (min. order 5 boards)",Composite
+PCB1,Measurement PCB (assembled components: hardware/pcb/gerber/jlcpcb_bom.csv),1,10.91,10.91,"JLCPCB, incl. SMT assembly (min. order 5 boards)",Composite
+"J1, J2","Pin headers 1 × 4 and 1 × 10, 2.54 mm (soldered by hand, not part of the SMT assembly)",1 each,3.11,3.11,"Reichelt Elektronik, Order No. 1968514",Metal
 –,PLA filament (enclosure and probe head),87.7 g,20 EUR/kg,1.75,"Generic PLA filament, 1.75 mm, any supplier",Polymer
 –,"Official Raspberry Pi 27 W USB-C power supply (5.1 V / 5 A, USB-PD), white",1,10.42,10.42,"BerryBase, Order No. RPI5NT5AW",Non-specific
-Total,,,,213.21,,
+Total,,,,216.32,,

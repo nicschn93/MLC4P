@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this hardware or software, please cite the HardwareX article and this repository."
 title: "MLC4P-System: Modular, Low-Cost 4-Point Probe Measurement System"
 version: 1.0.0
-date-released: 2026-11-13
+date-released: 2026-11-13  # set to the date of the v1.0.0 release
 type: software
 authors:
   - family-names: "Schneider"
@@ -29,6 +29,11 @@ license:
 keywords:
   - open hardware
   - HardwareX
+  - four-point probe
+  - sheet resistance
+  - electrical conductivity
+  - battery electrodes
+  - Raspberry Pi
 # Fill in after the first Zenodo release / after acceptance:
 # doi: 10.5281/zenodo.XXXXXXX
 # preferred-citation:
@@ -36,7 +41,7 @@ keywords:
 #   authors:
 #     - family-names: "Schneider"
 #       given-names: "Nicolas"
-#   title: "MLC4P-System: Modular, Low-Cost 4-Point Probe Measurement Syste"
+#   title: "MLC4P-System: Modular, Low-Cost 4-Point Probe Measurement System"
 #   journal: "HardwareX"
 #   year: 2026
 #   volume: XX

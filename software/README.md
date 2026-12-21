@@ -6,7 +6,7 @@ on the Raspberry Pi 5.
 
 | Folder | Content |
 |---|---|
-| [`host/`](host) | Measurement software (FastAPI web server + browser UI): acquisition, auto-range, calibration, geometry/material database, conductivity calculation. Current version: `4pt_web_v4.py` (v4.1) |
+| [`host/`](host) | Measurement software (FastAPI web server + browser UI): acquisition, auto-range, calibration, geometry correction, sample profiles, conductivity calculation. Current version: `4pt_web_v4.py` (v4.1) |
 | [`host/docs/`](host/docs) | API reference, deployment, hardware wiring, troubleshooting |
 | [`host/legacy/`](host/legacy) | Earlier software versions (v2, v3), kept for traceability |
 
@@ -38,7 +38,7 @@ Device-specific runtime files (`calibration.json`, `settings.json`, `profiles.js
 `validation_results.json`, measurement CSVs) are created on the device and are not
 tracked (see the root [`.gitignore`](../.gitignore)).
 
-Dependencies: [`host/requirements.txt`](host/requirements.txt). Developer notes (German):
+Dependencies: [`host/requirements.txt`](host/requirements.txt). Developer notes:
 [`host/README.md`](host/README.md), [`host/docs/DEPLOYMENT.md`](host/docs/DEPLOYMENT.md) and
 [`host/docs/TROUBLESHOOTING.md`](host/docs/TROUBLESHOOTING.md).
 
@@ -47,6 +47,6 @@ Dependencies: [`host/requirements.txt`](host/requirements.txt). Developer notes 
 Open `http://<raspberry-pi-ip>:8000` in a browser on the same network. See
 [`host/README.md`](host/README.md) for measurement, calibration and validation workflows.
 
-## Tests
+## Testing without hardware
 
-How to run unit tests / hardware-in-the-loop self-test.
+The software runs in a physical simulation if no ADC is found or if `MLC4P_SIM=1` is set (sample resistance `MLC4P_SIM_R`); see [`host/README.md`](host/README.md). On the device, the build is checked with reference resistors, see [`docs/validation.md`](../docs/validation.md).
