@@ -1,67 +1,63 @@
 # Deployment
 
-Schritt-für-Schritt-Anleitung von einem frischen Pi-OS-Image bis zum
-betriebsbereiten mobilen Messgerät.
+Step-by-step guide from a fresh Pi OS image to a working mobile measurement device. The complete first setup, including headless access over SSH, the static LAN address and the Wi-Fi access point, is described in [`docs/setup.md`](../../../docs/setup.md) at the top level of the repository; this file summarises the software side.
 
-## Voraussetzungen
+## Requirements
 
-- Raspberry Pi 4 oder 5 mit SD-Karte (≥8 GB)
-- Pi OS Bookworm oder Trixie (Lite reicht — kein Desktop nötig)
-- Einmaliger Internet-Zugang (Heim-WLAN, Tethering, oder Ethernet)
-- ADS1115 + Range-Switch laut [`HARDWARE.md`](HARDWARE.md) verkabelt
+- Raspberry Pi 4 or 5 with an SD card (≥ 8 GB)
+- Pi OS Bookworm or Trixie (Lite is sufficient, no desktop needed)
+- Internet access once (Wi-Fi, tethering or Ethernet)
+- ADS1115 and range switch wired as described in [`HARDWARE.md`](HARDWARE.md)
 
-## 1. Pi OS flashen und initial einrichten
+## 1. Flash Pi OS and initial setup
 
-Pi Imager mit "Pi OS Lite" (64-bit) → SSH aktivieren, WLAN-Credentials für
-erstes WLAN setzen, User `pi` + Passwort.
+Raspberry Pi Imager with "Pi OS Lite" (64-bit) → enable SSH, set the credentials of a first Wi-Fi network and the Wi-Fi country, user `pi` and password.
 
-Einloggen:
+Log in (hostname as set in the Imager):
 
 ```bash
-ssh pi@raspi-ipv-4pt.local
+ssh pi@<hostname>.local
 ```
 
-System updaten:
+Update the system:
 
 ```bash
 sudo apt update && sudo apt upgrade -y
 ```
 
-## 2. Repo klonen
+## 2. Clone the repository
 
 ```bash
 cd ~
-git clone https://github.com/<user>/4pt-probe-web.git 4pt
-cd 4pt
+git clone https://github.com/nicschn93/mlc4p.git mlc4p
+ln -s ~/mlc4p/software/host ~/4pt
+cd ~/4pt
 ```
 
-## 3. Setup ausführen
+## 3. Run the setup
 
 ```bash
 chmod +x setup.sh
 ./setup.sh
 ```
 
-Was passiert:
+What it does:
 
-- apt-Pakete: `python3-full`, `python3-smbus`, `python3-rpi-lgpio`, `i2c-tools`
-- venv unter `~/4pt-venv` mit `--system-site-packages`
-- `fastapi` + `uvicorn[standard]` via pip ins venv
-- I²C wird in `config.txt` aktiviert (falls nicht schon) und auf 400 kHz gesetzt
-  (`dtparam=i2c_arm_baudrate=400000`; mit `I2C_BAUDRATE=100000 ./setup.sh` für
-  100 kHz). Fehlerhafte I²C-Einträge werden dabei repariert; nur diesen Schritt
-  ausführen: `./setup.sh --i2c-only`
-- User in Gruppen `gpio` und `i2c` aufgenommen
-- Chart.js 4.4.1 nach `static/chart.umd.min.js` heruntergeladen
-- `i2cdetect` Sanity-Check für ADS1115
+- apt packages: `python3-full`, `python3-smbus`, `python3-rpi-lgpio`, `i2c-tools`
+- virtual environment in `~/4pt-venv` with `--system-site-packages`
+- `fastapi` and `uvicorn[standard]` installed into the environment with pip
+- I²C enabled in `config.txt` (if not already) and set to 400 kHz (`dtparam=i2c_arm_baudrate=400000`; `I2C_BAUDRATE=100000 ./setup.sh` for 100 kHz). Faulty I²C entries are repaired; to run only this step: `./setup.sh --i2c-only`
+- user added to the groups `gpio` and `i2c`
+- Chart.js 4.4.1 downloaded to `static/chart.umd.min.js`
+- `i2cdetect` sanity check for the ADS1115
 
-Falls neue Gruppen gesetzt wurden oder I²C neu aktiviert wurde:
+If new groups were set or I²C was newly enabled:
 
 ```bash
 sudo reboot
 ```
 
-## 4. Manuell testen
+## 4. Test manually
 
 ```bash
 source ~/4pt-venv/bin/activate
@@ -69,167 +65,146 @@ cd ~/4pt
 python 4pt_web_v4.py
 ```
 
-In einem anderen Terminal die IP rausfinden:
+Find the IP address in another terminal:
 
 ```bash
 hostname -I
 ```
 
-Im Browser (Laptop/Tablet im selben Netz):
+In the browser (laptop or tablet in the same network):
 
 ```
 http://<pi-ip>:8000
 ```
 
-Status-Pill oben rechts:
+Status pill at the top right:
 
-- **🟢 Hardware live** → ADS1115 + GPIO funktionieren
-- **🟠 Simulation** → keine Hardware erkannt (oder I²C nicht aktiv)
+- **🟢 Hardware live** → ADS1115 and GPIO work
+- **🟠 Simulation** → no hardware detected (or I²C not active)
 
-Unter **Diagnostics → Check I²C / ADC speed** prüfen, ob der Bus mit 400 kHz
-läuft.
+Check under **Diagnostics → Check I²C / ADC speed** that the bus runs at 400 kHz.
 
-Wenn alles passt: Strg+C im Pi-Terminal.
+If everything works: Ctrl+C in the Pi terminal.
 
-## 5. Auto-Start einrichten
+## 5. Set up autostart
 
 ```bash
 sudo ./install-autostart.sh
 ```
 
-Was passiert:
+What it does:
 
-- systemd-Unit unter `/etc/systemd/system/4pt-web.service`
-- Service wird enabled (Auto-Start beim Boot)
-- Service wird gestartet
-- IP-Adressen werden ausgegeben
+- systemd unit in `/etc/systemd/system/4pt-web.service`
+- service enabled (autostart at boot) and started
+- IP addresses printed
 
-Verifizieren:
+Verify:
 
 ```bash
 sudo systemctl status 4pt-web
 sudo journalctl -u 4pt-web -f
 ```
 
-Nach `sudo reboot` sollte die Web-UI in ca. 30 Sekunden ohne Login erreichbar
-sein.
+After `sudo reboot` the web UI should be reachable without login after about 30 s.
 
-## 6. Erstkalibrierung
+## 6. First calibration
 
-Benötigt: Widerstandskette R1–R2–R3 mit Abgriff an R2 und Widerstände
-100 Ω, 1 kΩ, ≈ 1 MΩ (für R2) sowie 100 Ω und 1 kΩ (für R1/R3), mit einem
-Präzisions-DMM im Vierleitermodus vermessen (z. B. Keithley 2100). Für die
-Validierung zusätzlich 10 kΩ und 100 kΩ.
+Needed: a resistor chain R1–R2–R3 with sense taps at R2, and resistors of 100 Ω, 1 kΩ and ≈ 1 MΩ (for R2) as well as 100 Ω and 1 kΩ (for R1/R3), measured with a precision DMM in four-wire mode (e.g. Keithley 2100). For the validation, additionally 10 kΩ and 100 kΩ.
 
-1. **Diagnostics → Run diagnostics** bei offenem Prüfkopf: Leckströme je Bereich
-   ansehen (erwartet ≈ 0).
-2. **Calibration → 1 Measure PGA factors** (Spannung 0,05–0,23 V, z. B.
-   R1 = R3 = 1 kΩ, R2 = 100 Ω), **Save**.
-3. **Calibration → 2 Measure zero (open)** ohne Probe.
-4. **Calibration → 3 Range resistors** (R1 = R3 = 100 Ω eintragen): 100-Ω-Bereich
-   mit R2 = 100 Ω, 1-kΩ-, 10-kΩ- und 100-kΩ-Bereich mit R2 = 1 kΩ. DMM-Wert von
-   R2 eintragen, **Measure**, am Ende **Save**.
-5. **Calibration → 4 ADC input load** mit R2 ≈ 1 MΩ, Summe R1 + R2 + R3 eintragen,
-   **Measure ADC load** (3–10 s je PGA), **Save**.
-6. Kontrolle: Modus **Resistor validation**, R2 und Referenzwert eintragen,
-   **Run sweep**, Ergebnisse als ZIP exportieren (auswertbar mit
-   `auswertung_validierung_v3.py`).
+1. **Diagnostics → Run diagnostics** with the probe head open: check the leakage currents per range (expected ≈ 0).
+2. **Calibration → 1 Measure PGA factors** (voltage 0.05–0.23 V, e.g. R1 = R3 = 1 kΩ, R2 = 100 Ω), **Save**.
+3. **Calibration → 2 Measure zero (open)** without a sample.
+4. **Calibration → 3 Range resistors** (enter R1 = R3 = 100 Ω): 100 Ω range with R2 = 100 Ω; 1 kΩ, 10 kΩ and 100 kΩ ranges with R2 = 1 kΩ. Enter the DMM value of R2, **Measure**, finally **Save**.
+5. **Calibration → 4 ADC input load** with R2 ≈ 1 MΩ, enter the sum R1 + R2 + R3, **Measure ADC load** (3–10 s per PGA setting), **Save**.
+6. Check: mode **Resistor validation**, enter R2 and its reference value, **Run sweep**, export the results as ZIP.
 
-## 7. Pi-Hotspot für mobiles Messgerät
+## 7. Pi access point for mobile use
 
-Damit der Pi unabhängig von einem WLAN funktioniert (im Labor, beim Kunden,
-unterwegs), spannt er seinen eigenen Access Point auf:
+So that the Pi works independently of a Wi-Fi network (in the lab, inside a glovebox, on the move), it opens its own access point:
 
 ```bash
 sudo nmcli device wifi hotspot \
-    ssid "MessPi" \
-    password "DEIN_PASSWORT" \
+    ssid "MLC4P" \
+    password "YOUR_PASSWORD" \
     ifname wlan0
 
 sudo nmcli connection modify Hotspot connection.autoconnect yes
 sudo nmcli connection modify Hotspot connection.autoconnect-priority 100
 ```
 
-Optional: Default-Subnet ändern (falls Konflikt mit anderem Netz):
+Optional: change the default subnet (in case of a conflict with another network):
 
 ```bash
 sudo nmcli connection modify Hotspot ipv4.addresses 192.168.42.1/24
 ```
 
-QR-Code für die Hotspot-Anmeldung anzeigen:
+Show a QR code for joining the access point:
 
 ```bash
 sudo nmcli device wifi show-password
 ```
 
-Ab jetzt:
+From now on:
 
-1. Pi einschalten
-2. ~30 Sek warten
-3. Mit Tablet/Laptop ins WLAN **MessPi** verbinden
-4. Browser: `http://10.42.0.1:8000` (Default-IP des NetworkManager-Hotspots)
-5. Messen
+1. Switch on the Pi
+2. Wait about 30 s
+3. Connect the tablet or laptop to the Wi-Fi network **MLC4P**
+4. Browser: `http://10.42.0.1:8000` (default address of the NetworkManager hotspot)
+5. Measure
 
-## 8. SD-Karte als Master-Image klonen (optional)
+## 8. Clone the SD card as a master image (optional)
 
-Für mehrere Messgeräte aus dem gleichen Aufbau:
+For several devices of the same build:
 
 ```bash
-# Auf dem Laptop (mit SD-Card-Reader):
+# On the laptop (with SD card reader):
 sudo dd if=/dev/sdX of=4pt-master.img bs=4M status=progress
-# Schrumpfen mit PiShrink (optional):
+# Shrink with PiShrink (optional):
 sudo pishrink.sh 4pt-master.img
 
-# Auf neue SD-Karte schreiben:
+# Write to a new SD card:
 sudo dd if=4pt-master.img of=/dev/sdY bs=4M status=progress conv=fsync
 ```
 
-`calibration.json` ist pro Gerät individuell – auf jedem geklonten Gerät neu
-kalibrieren.
+`calibration.json` is specific to each device – calibrate every cloned device again.
 
-Nach dem Boot: Hostname ändern (`sudo raspi-config` → System Options →
-Hostname) und ggf. SSH-Keys regenerieren:
+After booting: change the hostname (`sudo raspi-config` → System Options → Hostname) and regenerate the SSH host keys if needed:
 
 ```bash
 sudo rm /etc/ssh/ssh_host_*
 sudo dpkg-reconfigure openssh-server
 ```
 
-## 9. Updates aus dem Repo ziehen
-
-Wenn du am Code arbeitest und auf das Gerät pushen willst:
+## 9. Pull updates from the repository
 
 ```bash
-cd ~/4pt
+cd ~/mlc4p
 git pull
 sudo systemctl restart 4pt-web
 ```
 
-Wenn Dependencies geändert wurden (`requirements.txt`):
+If dependencies changed (`requirements.txt`):
 
 ```bash
-~/4pt-venv/bin/pip install -r requirements.txt
+~/4pt-venv/bin/pip install -r ~/4pt/requirements.txt
 sudo systemctl restart 4pt-web
 ```
 
-### Umstieg auf Version 4 (`4pt_web_v4.py`)
+### Switching to version 4 (`4pt_web_v4.py`)
 
-Von Version 2 oder 3 (I²C ist schon eingerichtet):
+From version 2 or 3 (I²C is already set up):
 
 ```bash
-cd ~/4pt                                      # 4pt_web_v4.py und Skripte hierher kopieren
-chmod +x setup.sh install-autostart.sh        # nach dem Kopieren von Windows nötig
-sudo ./install-autostart.sh                   # Service startet jetzt 4pt_web_v4.py
+cd ~/4pt                                      # copy 4pt_web_v4.py and the scripts here
+chmod +x setup.sh install-autostart.sh        # needed after copying from Windows
+sudo ./install-autostart.sh                   # the service now starts 4pt_web_v4.py
 ```
 
-Von Version 1 (`4pt_web.py`) zusätzlich vorher:
+From version 1 (`4pt_web.py`), additionally beforehand:
 
 ```bash
-./setup.sh                                    # setzt u. a. den I²C-Takt auf 400 kHz
+./setup.sh                                    # sets, among other things, the I²C clock to 400 kHz
 sudo reboot
 ```
 
-Danach neu kalibrieren (Abschnitt 6). Die vorhandene `calibration.json` wird
-übernommen und beim nächsten Speichern ins neue Format umgeschrieben. Ältere
-Programmdateien (`4pt_web_v2.py`, `4pt_web_v3.py`) können im Ordner bleiben; der Service startet
-nur die in `install-autostart.sh` eingestellte Version (`SCRIPT_NAME`).
+Then recalibrate (section 6). The existing `calibration.json` is taken over and rewritten in the new format at the next save. Older program files (`4pt_web_v2.py`, `4pt_web_v3.py`) can stay in the folder; the service only starts the version set in `install-autostart.sh` (`SCRIPT_NAME`).

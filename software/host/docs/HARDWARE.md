@@ -1,6 +1,6 @@
 # Hardware
 
-## Übersicht
+## Overview
 
 ```
 ┌─────────────────────┐
@@ -18,15 +18,15 @@
             ││││││                  │
             ▼▼▼▼ ▼▼                  │
   ┌────────────────────┐     AIN0   │
-  │   Range-Switch     │ ◄─── AIN1  │
+  │   Range switch     │ ◄─── AIN1  │
   │  100 / 1k / 10k    │     AIN2 ──┤
-  │  / 100k Shunt-R    │     AIN3   │
+  │  / 100k shunt R    │     AIN3   │
   └──────────┬─────────┘            │
              │                       │
              └──┬───┬────────────────┘
                 ▼   ▼
          ┌──────────────────┐
-         │   4-Punkt-Probe  │
+         │ Four-point probe │
          │                  │
          │  F+  S+  S-  F-  │
          └──┬───┬───┬───┬───┘
@@ -34,188 +34,124 @@
           Sample under test
 ```
 
-## ADS1115 Channel Mapping
+## ADS1115 channel mapping
 
-| ADC Pin | Netz      | Messung in `4pt_web_v4.py`                                   |
+| ADC pin | Net       | Measurement in `4pt_web_v4.py`                               |
 |---------|-----------|--------------------------------------------------------------|
-| AIN0    | SENSE+    | `probe`: AIN0 − AIN1 differentiell (Spannung an der Probe)   |
+| AIN0    | SENSE+    | `probe`: AIN0 − AIN1 differential (voltage across the sample) |
 | AIN1    | SENSE−    |                                                              |
-| AIN2    | FORCE+ = 3,3 V | `supply`: AIN2 gegen GND (Versorgung, Diagnose); `force`: AIN2 − AIN3 (Spannung über den ganzen Probenkreis, für Auto-Range und Außenwiderstand) |
-| AIN3    | FORCE−    | `shunt`: AIN3 gegen GND = Spannung über Shunt + MOSFET → Strom |
+| AIN2    | FORCE+ = 3.3 V | `supply`: AIN2 to GND (supply, diagnostics); `force`: AIN2 − AIN3 (voltage across the whole sample circuit, for auto-range and outer resistance) |
+| AIN3    | FORCE−    | `shunt`: AIN3 to GND = voltage across shunt + MOSFET → current |
 
-Strom: `I = U(AIN3) / R_Bereich,kal`, korrigiert um den Strom in den ADC-Eingang
-(siehe unten), Widerstand: `R = U(AIN0−AIN1) / I`.
-Gewandelt wird im Einzelwandlungsbetrieb mit 860 SPS; je Kanal wird über ein
-Fenster aus ganzen Netzperioden gemittelt (Standard 100 ms). Die Verstärkung
-(PGA) wird je Kanal automatisch gewählt (bis 90 % des Messbereichs).
+Current: `I = U(AIN3) / R_range,cal`, corrected for the current into the ADC input (see below); resistance: `R = U(AIN0−AIN1) / I`. Conversions run in single-shot mode at 860 SPS; each channel is averaged over a window of whole mains periods (default 100 ms). The gain (PGA) is selected automatically per channel (up to 90 % of the full-scale range).
 
-### Eingangsstufe des ADC (Belastung von Shunt und Sense)
+### ADC input stage (loading of shunt and sense)
 
-Der ADS1115 hat Switched-Capacitor-Eingänge. Belastet sind nur die Eingänge, die
-gerade gewandelt werden: AIN3 während der Shunt-Messung, AIN0/AIN1 während der
-Sense-Messung. Zeitlich gemittelt verhält sich die Eingangsstufe je PGA-Stufe wie:
+The ADS1115 has switched-capacitor inputs. Only the inputs that are being converted are loaded: AIN3 during the shunt measurement, AIN0/AIN1 during the sense measurement. Averaged over time, the input stage behaves per PGA setting like:
 
-- Z_diff zwischen den gewandelten Eingängen (single-ended: gegen GND),
-  Datenblatt SBAS444 typ. 22 MΩ (±6,144 V) … 0,71 MΩ (±0,512/±0,256 V);
-- Z_cm von jedem gewandelten Eingang gegen eine interne Gleichtaktspannung V_cm,
-  Datenblatt typ. 10 MΩ (±6,144 V) … 3 MΩ (±1,024 V), 100 MΩ (±0,512/±0,256 V).
+- Z_diff between the converted inputs (single-ended: to GND), datasheet SBAS444 typ. 22 MΩ (±6.144 V) … 0.71 MΩ (±0.512/±0.256 V);
+- Z_cm from each converted input to an internal common-mode voltage V_cm, datasheet typ. 10 MΩ (±6.144 V) … 3 MΩ (±1.024 V), 100 MΩ (±0.512/±0.256 V).
 
-Strom aus einem single-ended gemessenen Knoten:
+Current drawn from a node measured single-ended:
 
     I_ADC = U/Z_diff + (U − V_cm)/Z_cm
 
-Liegt U unter V_cm, speist der ADC über Z_cm Strom ein. Bei U ≈ 0,3 V wirkt die
-Last bei ±1,024 V und ±2,048 V deshalb etwa zehnmal kleiner als Z_diff ∥ Z_cm,
-bei ±4,096 V und ±6,144 V sogar negativ. Gemessen am MLC4P (29. und 30.10.2026, zwei unabhängige Messungen):
-Z_diff = 1,077 × Datenblatt, Z_cm = Datenblatt, V_cm = 0,59 V (V_cm steht nicht
-im Datenblatt). Ausnahme: Bei ±4,096/±6,144 V ist Z_cm offenbar kleiner
-(≈ 0,5 % mehr Einspeisung im 100-kΩ-Bereich bei 0,3 V).
+If U is below V_cm, the ADC feeds current into the node through Z_cm. At U ≈ 0.3 V the load at ±1.024 V and ±2.048 V is therefore about ten times smaller than Z_diff ∥ Z_cm, and at ±4.096 V and ±6.144 V even negative. Measured on the MLC4P (29 and 30 October 2026, two independent measurements): Z_diff = 1.077 × datasheet, Z_cm = datasheet, V_cm = 0.59 V (V_cm is not given in the datasheet). Exception: at ±4.096/±6.144 V, Z_cm is apparently smaller (≈ 0.5 % more feed-in in the 100 kΩ range at 0.3 V).
 
-**Shunt (jede Messung, Version 4):** Probenstrom aus U(FORCE−) mit der Versorgung
-U_supply (AIN2, alle 10 s gemessen):
+**Shunt (every measurement, version 4):** sample current from U(FORCE−) with the supply U_supply (AIN2, measured every 10 s):
 
     I = (U/R_s + I_ADC) / (1 + R_s · I_ADC / U_supply)
 
-- R_ext ≫ R_s (Stromquelle, Auto-Bereich): I = U/R_s + I_ADC. Im 100-kΩ-Bereich
-  bei ±0,256 V sind das ≈ 13 %.
-- R_ext ≪ R_s (FORCE− hängt fest an 3,3 V, z. B. R2 = 100 Ω im
-  100-kΩ-Bereich): I = U_supply/R_s, praktisch keine Korrektur.
+- R_ext ≫ R_s (current-source case, auto-range): I = U/R_s + I_ADC. In the 100 kΩ range at ±0.256 V this is ≈ 13 %.
+- R_ext ≪ R_s (FORCE− tied to 3.3 V, e.g. R2 = 100 Ω in the 100 kΩ range): I = U_supply/R_s, practically no correction.
 
-Version 2 nahm immer den Stromquellenfall an (−2,3 % bei niederohmiger Kette im
-100-kΩ-Bereich). Version 3 ließ V_cm weg.
+Version 2 always assumed the current-source case (−2.3 % with a low-impedance chain in the 100 kΩ range). Version 3 omitted V_cm.
 
-**Sense:** Z_diff liegt parallel zu R2, Z_cm zieht Strom aus beiden Sense-Knoten.
-Bei der Kalibrierung rechnet die Software das ganze Netzwerk R1 – R2 – R3 –
-Shunt durch. Bei der Messung wird die Sense-Last nicht korrigiert, sondern in
-der Validierung als erwartete Abweichung („Model“) ausgewiesen. Beispiele
-(Simulation): R2 = 10 kΩ im 100-kΩ-Bereich −1,1 %, R2 = 100 kΩ im
-100-kΩ-Bereich −0,4 %, R2 = 1 MΩ im 100-kΩ-Bereich −0,7 %. Für Schichtproben
-(R zwischen den Sense-Nadeln ≪ 1 kΩ) liegt die Sense-Last unter 0,01 %.
+**Sense:** Z_diff lies in parallel with R2, and Z_cm draws current from both sense nodes. During calibration the software solves the whole network R1 – R2 – R3 – shunt. During a measurement the sense load is not corrected but reported in the validation as the expected deviation ("Model"). Examples (simulation): R2 = 10 kΩ in the 100 kΩ range −1.1 %, R2 = 100 kΩ in the 100 kΩ range −0.4 %, R2 = 1 MΩ in the 100 kΩ range −0.7 %. For layer samples (R between the sense needles ≪ 1 kΩ) the sense load is below 0.01 %.
 
-**Offener Anschluss:** Die Einspeisung erzeugt am offenen FORCE−-Knoten
-U ≈ V_cm · R_s/Z_cm, im 100-kΩ-Bereich ≈ 0,5 mV. Der Nullabgleich rechnet
-diesen Anteil heraus.
+**Open connector:** the feed-in produces U ≈ V_cm · R_s/Z_cm at the open FORCE− node, ≈ 0.5 mV in the 100 kΩ range. The zero adjustment removes this contribution.
 
 ## I²C
 
-| Signal | GPIO       | Pi-Header-Pin |
+| Signal | GPIO       | Pi header pin |
 |--------|------------|---------------|
 | SDA    | GPIO 2     | Pin 3         |
 | SCL    | GPIO 3     | Pin 5         |
-| 3V3    | -          | Pin 1 oder 17 |
-| GND    | -          | Pin 6 (z.B.)  |
+| 3V3    | -          | Pin 1 or 17   |
+| GND    | -          | Pin 6 (e.g.)  |
 
-ADS1115 I²C-Adresse: **0x48** (ADDR-Pin an GND).
+ADS1115 I²C address: **0x48** (ADDR pin to GND).
 
-Aktivierung via `raspi-config` oder durch `dtparam=i2c_arm=on` in
-`/boot/firmware/config.txt`. Das `setup.sh`-Skript erledigt das automatisch.
+Enable via `raspi-config` or with `dtparam=i2c_arm=on` in `/boot/firmware/config.txt`. The `setup.sh` script does this automatically.
 
-Sanity-Check:
+Sanity check:
 
 ```bash
 sudo i2cdetect -y 1
-# Erwartete Ausgabe:
+# Expected output:
 #      0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
 # 40: -- -- -- -- -- -- -- -- 48 -- -- -- -- -- -- --
 ```
 
-### I²C-Takt
+### I²C clock
 
-Standard ohne Eintrag in `config.txt` sind 100 kHz. Der ADS1115 unterstützt
-400 kHz (Fast Mode); damit passen etwa 1,5-mal so viele Wandlungen in jedes
-Messfenster. `setup.sh` trägt den Takt ein (nur diesen Schritt:
-`./setup.sh --i2c-only`, für 100 kHz `I2C_BAUDRATE=100000 ./setup.sh --i2c-only`):
+Without an entry in `config.txt` the clock is 100 kHz. The ADS1115 supports 400 kHz (fast mode), which fits about 1.5 times as many conversions into each measurement window. `setup.sh` sets the clock (this step only: `./setup.sh --i2c-only`; for 100 kHz `I2C_BAUDRATE=100000 ./setup.sh --i2c-only`):
 
 ```
 dtparam=i2c_arm_baudrate=400000
 ```
 
-Prüfen nach dem Neustart in der Web-UI: **Diagnostics → Check I²C / ADC speed**
-(zeigt Takt laut System, gemessenen Takt und Wandlungen pro Sekunde) oder:
+Check after the reboot in the web UI: **Diagnostics → Check I²C / ADC speed** (shows the clock according to the system, the measured clock and the conversions per second), or:
 
 ```bash
 od -An -tu4 --endian=big /sys/class/i2c-adapter/i2c-1/of_node/clock-frequency
 ```
 
-## Range-Switching (GPIO)
+## Range switching (GPIO)
 
-Vier Widerstände als Shunt für die Strommessung — der Pi wählt einen aus
-(GPIO HIGH = aktiv), die anderen drei sind hochohmig isoliert.
+Four resistors serve as the shunt for the current measurement; the Pi selects one (GPIO HIGH = active), the other three are isolated.
 
-| Wert    | GPIO (BCM) | Pi-Header-Pin | Variable                |
+| Value   | GPIO (BCM) | Pi header pin | Variable                |
 |---------|------------|---------------|-------------------------|
 | 100 Ω   | GPIO 17    | Pin 11        | `GPIO_MAP[100]`         |
 | 1 kΩ    | GPIO 27    | Pin 13        | `GPIO_MAP[1000]`        |
 | 10 kΩ   | GPIO 22    | Pin 15        | `GPIO_MAP[10000]`       |
 | 100 kΩ  | GPIO 24    | Pin 18        | `GPIO_MAP[100000]`      |
 
-Geschaltet über Low-Side-N-MOSFETs BSS138 (Q1–Q4, Gate über 1 kΩ), Shunts
-R5–R8 mit 0,1 % (Dünnschicht). Aktiv-HIGH-Logik. Es ist immer höchstens ein
-Bereich eingeschaltet; im Ruhezustand sind alle aus (kein Probenstrom).
-Der Durchlasswiderstand des MOSFET ist im kalibrierten Bereichswert enthalten.
+Switched by low-side N-MOSFETs BSS138 (Q1–Q4, gate through 1 kΩ), shunts R5–R8 with 0.1 % (thin film). Active-HIGH logic. At most one range is switched on at a time; in the idle state all are off (no sample current). The on-resistance of the MOSFET is included in the calibrated range value.
 
-## Auto-Range-Algorithmus
+## Auto-range algorithm
 
 ```
-Kreiswiderstand R_extern = U(FORCE+ − FORCE−) / I  (Probe + Kontakte bzw. R1+R2+R3)
-Ziel: größter Shunt mit R_shunt ≤ R_extern / 30          (Einstellung auto_ratio)
-Hysterese: Bereich bleibt, solange R_extern/(30·30) ≤ R_shunt ≤ 1,5·R_extern/30
+External resistance R_ext = U(FORCE+ − FORCE−) / I   (sample + contacts, or R1+R2+R3)
+Target: largest shunt with R_shunt ≤ R_ext / 30        (setting auto_ratio)
+Hysteresis: the range is kept as long as R_ext/(30·30) ≤ R_shunt ≤ 1.5·R_ext/30
 ```
 
-Damit liegt U(FORCE−) typisch bei 10–100 mV und fast die ganze Spannung an
-der Probe. Eine Serie bestimmt den Bereich einmal zu Beginn und bleibt dabei.
-Implementiert in `autorange()` / `choose_range()`.
+U(FORCE−) is then typically 10–100 mV and almost the whole voltage drops across the sample. A series determines the range once at its start and keeps it. Implemented in `autorange()` / `choose_range()`.
 
-## 4-Punkt-Korrektur
+## Four-point correction
 
 ```
-R_s = C · U/I                    C = π/ln2 ≈ 4,532 für eine unendlich ausgedehnte dünne Schicht
+R_s = C · U/I                    C = π/ln2 ≈ 4.532 for a laterally infinite thin sheet
 ρ   = R_s · t · C(t/s)           σ = 1/ρ
 ```
 
-- **Randkorrektur C** nach Smits (1958): Kreis (geschlossene Formel) oder
-  Rechteck (Prüfkopf mittig, Nadelreihe parallel zur Länge a; exakte
-  Reihenlösung, Abweichung zur Smits-Tabelle ≤ 0,05 %).
-- **Dickenkorrektur** C(t/s) = ln2 / ln[sinh(t/s) / sinh(t/2s)] für eine
-  nichtleitende Unterlage; t ist die Dicke der leitfähigen Schicht, nicht des
-  Substrats.
-- **Nadelabstand s** über die Prüfkopfauswahl: MLC4P 2,5 mm, GP Solar 4-TEST
-  1,5 mm oder frei.
+- **Lateral correction C** after Smits (1958): circle (closed-form expression) or rectangle (probe head centred, pin row parallel to the length a; exact series solution, deviation from Smits' table ≤ 0.05 %).
+- **Thickness correction** C(t/s) = ln2 / ln[sinh(t/s) / sinh(t/2s)] for a non-conducting substrate; t is the thickness of the conductive layer, not of the substrate.
+- **Pin spacing s** from the probe head selection: MLC4P 2.5 mm, GP Solar 4-TEST 1.5 mm, or user-defined.
 
-Beispiel 25 × 25 mm (Prüfkopf mittig): C = 4,4145 bei s = 1,5 mm und
-C = 4,2208 bei s = 2,5 mm – ohne Korrektur also +2,7 % bzw. +7,4 %.
+Example: centred coating of 17 mm × 25 mm (probe head centred, pin row parallel to the 25 mm side): C = 4.2966 for s = 1.5 mm and C = 3.9437 for s = 2.5 mm, i.e. +5.5 % and +14.9 % without correction.
 
-Im Modus **Resistor validation** wird keine Geometrie verwendet (nur R = U/I).
+In the mode **Resistor validation** no geometry is used (only R = U/I).
 
-## Kalibrierung
+## Calibration
 
-Gespeichert in `calibration.json` (geräteabhängig, nicht im Git). In der
-Web-UI unter **Calibration**, in dieser Reihenfolge:
+Stored in `calibration.json` (device-specific, not in git). In the web UI under **Calibration**, in this order:
 
-1. **PGA-Abgleich**: gleicht die sechs Verstärkungsstufen des ADS1115 gegen
-   ±4,096 V ab. Nötig ist eine stabile Spannung von 0,05–0,23 V in einem
-   Bereich, z. B. Widerstandskette R1 = R3 = 1 kΩ, R2 = 100 Ω
-   (U(FORCE−) ≈ 0,15 V im 100-Ω-Bereich). Verwendet wird die niederohmigste
-   gefundene Quelle; ihr Lastanteil wird mit dem Modell herausgerechnet. **Save.**
-2. **Nullabgleich**: Anschluss offen (keine Probe) – speichert je Bereich den
-   Offset (und einen signifikanten Leckstrom) ohne den Modellanteil der
-   ADC-Einspeisung.
-3. **Bereiche**: Kette R1 – R2 – R3, Sense an R2; R1 und R3 eintragen
-   (Standard 100 Ω). R2 = 100 Ω für den 100-Ω-Bereich, R2 = 1 kΩ für die
-   anderen Bereiche; mit einem Präzisions-DMM (4-Leiter) gemessenen Wert
-   eintragen, **Measure**. R_s wird so bestimmt, dass das Netzwerkmodell mit
-   den ADC-Lasten auf Shunt und Sense dasselbe Verhältnis U_shunt/U_sense ergibt
-   wie gemessen; die Rohwerte werden gespeichert. **Save.**
-4. **ADC-Last**: R1 = R3 = 100 Ω, R2 ≈ 1 MΩ, Summe R1 + R2 + R3 eintragen.
-   Für jede PGA-Stufe, in die U(FORCE−) ≈ 0,3 V passt, wird die scheinbare Last
-   y = (U_supply − U)/(U · R_ext) − 1/R_100k gemessen (10 s je Stufe). Ein
-   gewichteter Fit an die Stufen ±2,048 … ±0,256 V liefert die Skalierung von
-   Z_diff und V_cm; ±4,096/±6,144 V werden nur zum Vergleich angezeigt (am MLC4P
-   ≈ 0,5 % neben dem Modell, wirken nur bei U > 1,8 V mit kleiner Korrektur).
-   **Save** – alle Bereiche werden mit dem neuen Modell aus ihren Rohdaten neu
-   berechnet.
+1. **PGA alignment**: aligns the six gain settings of the ADS1115 to ±4.096 V. Needs a stable voltage of 0.05–0.23 V in one range, e.g. the resistor chain R1 = R3 = 1 kΩ, R2 = 100 Ω (U(FORCE−) ≈ 0.15 V in the 100 Ω range). The lowest-impedance source found is used; its load contribution is removed with the model. **Save.**
+2. **Zero adjustment**: connector open (no sample) – stores the offset per range (and a significant leakage current), without the model contribution of the ADC feed-in.
+3. **Ranges**: chain R1 – R2 – R3, sense across R2; enter R1 and R3 (default 100 Ω). R2 = 100 Ω for the 100 Ω range, R2 = 1 kΩ for the other ranges; enter the value measured with a precision DMM (four-wire), **Measure**. R_s is determined such that the network model with the ADC loads on shunt and sense gives the same ratio U_shunt/U_sense as measured; the raw values are stored. **Save.**
+4. **ADC load**: R1 = R3 = 100 Ω, R2 ≈ 1 MΩ, enter the sum R1 + R2 + R3. For each PGA setting that fits U(FORCE−) ≈ 0.3 V, the apparent load y = (U_supply − U)/(U · R_ext) − 1/R_100k is measured (10 s per setting). A weighted fit to the settings ±2.048 … ±0.256 V gives the scaling of Z_diff and V_cm; ±4.096/±6.144 V are only shown for comparison (on the MLC4P ≈ 0.5 % off the model; they act only at U > 1.8 V, with a small correction). **Save** – all ranges are recalculated from their raw data with the new model.
 
-Kontrolle anschließend im Modus **Resistor validation** mit Bereichs-Sweep.
-`calibration.json` aus Version 1–3 wird beim ersten Start übernommen (Bereiche
-mit Hinweis „recalibrate“, PGA-Faktoren gültig); nach dem Speichern können
-ältere Versionen die Datei nicht mehr zuverlässig lesen.
+Then check in the mode **Resistor validation** with a range sweep. A `calibration.json` from versions 1–3 is taken over at the first start (ranges marked "recalibrate", PGA factors valid); after saving, older versions can no longer read the file reliably.

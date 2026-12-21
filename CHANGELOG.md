@@ -16,6 +16,17 @@ All notable changes to the design files. Format based on [Keep a Changelog](http
   schematic and layout PDFs, STEP model of the assembled board.
 - Raspberry Pi setup guide `docs/setup.md` (headless via SSH or with monitor and keyboard, static LAN address,
   Wi-Fi hotspot, troubleshooting).
+- Enclosure and probe head CAD files (`hardware/cad/`, STEP and STL).
+- Validation data (`data/`): TCO cross-validation, zinc-ion battery cathodes (MLC4P series files and commercial
+  readings) and `data/scripts/evaluate.py`, which reproduces the numbers of the article.
+- Build and operation instructions, validation and safety documents (`docs/`), README with specifications and
+  photo of the device.
+
+### Changed
+- `bom/BOM.csv` matches the article: designators SBC1 (Raspberry Pi) and X1 (LEMO socket), hand-soldered pin
+  headers J1/J2 added, total 216.32 EUR excl. VAT.
+- Software documentation and change log translated to English.
+- `.gitignore` no longer excludes `data/`.
 
 ## [1.0.0] - YYYY-MM-DD
 

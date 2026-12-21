@@ -45,8 +45,7 @@ build/
 !software/firmware/release/*.hex
 !software/firmware/release/*.bin
 
-# --- Local data and logs (publish raw data on Zenodo, not in git) ---
-/data/
+# --- Local logs (the validation data in data/ are part of the release and archived on Zenodo) ---
 *.log
 
 # --- Secrets / local config ---

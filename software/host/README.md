@@ -1,65 +1,47 @@
 # MLC4P – 4-Point Probe Web UI (Version 4)
 
-Browser-basierte Mess-Oberfläche für das MLC4P-Vierpunktmessgerät auf
-Raspberry-Pi-Basis. Live-Plot, Auto-Range, Serienmessung mit Statistik,
-Geometriekorrektur, Kalibrierung, Widerstandsvalidierung, CSV-Export — alles
-über ein Web-Frontend, ohne Display am Pi.
+Browser-based measurement interface for the MLC4P four-point probe on a Raspberry Pi. Live plot, auto-range, measurement series with statistics, geometry correction, calibration, resistor validation and CSV export, all through a web front end without a display on the Pi.
 
-Programm: `4pt_web_v4.py` (Version 4, wird oben in der Oberfläche angezeigt).
-Änderungen gegenüber Version 1–3 siehe [`CHANGELOG.md`](CHANGELOG.md).
+Program: `4pt_web_v4.py` (version 4, shown at the top of the interface). Changes since versions 1–3: see [`CHANGELOG.md`](CHANGELOG.md).
 
-Konzipiert für **mobile Messgeräte**: der Pi spannt einen eigenen WLAN-Hotspot
-auf, Tablet/Laptop verbinden sich und steuern die Messung im Browser.
+Designed for **mobile measurements**: the Pi opens its own Wi-Fi access point, and a tablet or laptop connects to it and controls the measurement in the browser.
 
 ## Features
 
-- Live-Messung mit Dual-Axis-Plot (Widerstand + Leitfähigkeit) und σ-Band
-- Mittelung über ganze Netzperioden (20–500 ms je Kanal), Offsetkorrektur bei
-  abgeschaltetem Strom, Unsicherheit je Messpunkt
-- Auto-Range über vier Shunt-Widerstände (100 Ω / 1 k / 10 k / 100 k) nach dem
-  gemessenen Kreiswiderstand; eine Serie bleibt in einem Bereich
-- Auto-PGA für den ADS1115 mit Abgleich der sechs Verstärkungsstufen
-- Prüfkopfauswahl (MLC4P s = 2,5 mm, GP Solar 4-TEST s = 1,5 mm, frei) mit
-  Rand- (Smits: Kreis, Rechteck) und Dickenkorrektur; Probenprofile
-- Serienmessung mit Mittelwert, σ, CI₉₅ (t-Verteilung), Min/Max
-- Validierungsmodus für die Widerstandskette R1–R2–R3: Vergleich mit
-  Referenzwert (Keithley-2100-Spezifikation hinterlegt), Bereichs-Sweep,
-  Ergebnistabelle, ZIP-Export für `auswertung_validierung_v3.py`
-- Kalibrierung: PGA-Abgleich, Bereichskalibrierung mit Referenz je Bereich,
-  Messung der ADC-Eingangslast je PGA, Nullabgleich (Offset und Leckstrom) bei
-  offenem Prüfkopf
-- Modell der ADC-Eingangsstufe (Z_diff, Z_cm, Gleichtaktspannung V_cm), aus
-  einer Messung angepasst; Korrektur der Shunt-Last bei jeder Messung,
-  Netzwerkrechnung der Kette bei der Kalibrierung, erwartete Abweichung in der
-  Validierung; abschaltbar
-- Diagnose: Versorgung, Leckströme je Bereich, I²C-Takt und Wandlungsrate,
-  Rohdatenaufzeichnung für Rauschanalysen
-- CSV-Export (Live-Verlauf und Serie) mit Rohwerten, Bereich, PGA, Unsicherheit;
-  Metadaten als JSON
-- Responsive UI für Tablet/Handy/Laptop
-- Simulation ohne Hardware (`MLC4P_SIM=1`, Probenwiderstand `MLC4P_SIM_R`)
-- Auto-Start beim Boot via systemd
+- Live measurement with dual-axis plot (resistance and conductivity) and σ band
+- Averaging over whole mains periods (20–500 ms per channel), offset correction with the current switched off, uncertainty per measurement point
+- Auto-range over four shunt resistors (100 Ω / 1 k / 10 k / 100 k) based on the measured resistance of the external circuit; a series stays in one range
+- Auto-PGA for the ADS1115 with alignment of the six gain settings
+- Probe head selection (MLC4P s = 2.5 mm, GP Solar 4-TEST s = 1.5 mm, user-defined) with lateral correction (Smits: circle, rectangle) and thickness correction; sample profiles
+- Measurement series with mean, σ, CI₉₅ (t distribution), min/max
+- Validation mode for the resistor chain R1–R2–R3: comparison with the reference value (Keithley 2100 specification stored), range sweep, results table, ZIP export for evaluation
+- Calibration: PGA alignment, range calibration with a reference per range, measurement of the ADC input load per PGA setting, zero adjustment (offset and leakage current) with the probe head open
+- Model of the ADC input stage (Z_diff, Z_cm, common-mode voltage V_cm) fitted from a measurement; correction of the shunt load in every measurement, network calculation of the chain during calibration, expected deviation in the validation; can be switched off
+- Diagnostics: supply, leakage currents per range, I²C clock and conversion rate, raw-data recording for noise analyses
+- CSV export (live history and series) with raw values, range, PGA, uncertainty; metadata as JSON
+- Responsive UI for tablet, phone and laptop
+- Simulation without hardware (`MLC4P_SIM=1`, sample resistance `MLC4P_SIM_R`)
+- Autostart at boot via systemd
 
 ## Hardware
 
-Siehe [`docs/HARDWARE.md`](docs/HARDWARE.md) für Pinout, ADS1115-Beschaltung
-und Range-Mapping.
+See [`docs/HARDWARE.md`](docs/HARDWARE.md) for pinout, ADS1115 wiring and range mapping.
 
-| Komponente   | Wert                                         |
-|--------------|----------------------------------------------|
-| Pi           | Raspberry Pi 4 oder 5 (getestet auf Pi 5)    |
-| ADC          | ADS1115 (I²C, Adresse 0x48)                  |
-| Range-Switch | 4× BSS138 (Low-Side) an BCM 17, 27, 22, 24   |
-| Shunts       | 100 Ω / 1 kΩ / 10 kΩ / 100 kΩ, 0,1 %, Dünnschicht |
-| Probe        | 4-Punkt-Prüfkopf über LEMO 0B (Force/Sense)  |
+| Component    | Value                                         |
+|--------------|-----------------------------------------------|
+| Pi           | Raspberry Pi 4 or 5 (tested on Pi 5)          |
+| ADC          | ADS1115 (I²C, address 0x48)                   |
+| Range switch | 4× BSS138 (low side) on BCM 17, 27, 22, 24    |
+| Shunts       | 100 Ω / 1 kΩ / 10 kΩ / 100 kΩ, 0.1 %, thin film |
+| Probe        | Four-point probe head via LEMO 0B (force/sense) |
 
-## Quick Start
+## Quick start
 
-### 1. Repo klonen
+The complete setup of a fresh Raspberry Pi (headless via SSH or with monitor and keyboard) is described in [`docs/setup.md`](../../docs/setup.md) at the top level of the repository.
 
-Die Software liegt im MLC4P-Repository unter `software/host/`. Damit alle Pfade in
-dieser Anleitung und in `install-autostart.sh` (`~/4pt`) unverändert gelten, wird
-der Ordner per Symlink nach `~/4pt` verlinkt:
+### 1. Clone the repository
+
+The software is in the MLC4P repository under `software/host/`. So that all paths in this guide and in `install-autostart.sh` (`~/4pt`) apply unchanged, the folder is linked to `~/4pt`:
 
 ```bash
 cd ~
@@ -68,166 +50,152 @@ ln -s ~/mlc4p/software/host ~/4pt
 cd ~/4pt
 ```
 
-### 2. Setup ausführen
+### 2. Run the setup
 
 ```bash
 chmod +x setup.sh
 ./setup.sh
 ```
 
-Das Skript installiert apt-Pakete (ADS1115/GPIO-Treiber), legt ein Python-venv
-an, installiert FastAPI/uvicorn und lädt Chart.js für die Offline-Nutzung
-herunter. Braucht einmalig Internet.
+The script installs apt packages (ADS1115/GPIO drivers), creates a Python virtual environment, installs FastAPI/uvicorn and downloads Chart.js for offline use. It needs internet access once.
 
-### 3. App starten
+### 3. Start the app
 
 ```bash
 source ~/4pt-venv/bin/activate
 python 4pt_web_v4.py
 ```
 
-Browser auf `http://<pi-ip>:8000` öffnen.
+Open `http://<pi-ip>:8000` in a browser.
 
-### 4. Auto-Start einrichten (optional)
+### 4. Set up autostart (optional)
 
 ```bash
 sudo ./install-autostart.sh
 ```
 
-Ab jetzt startet der Service automatisch beim Boot. Status:
+From now on the service starts automatically at boot. Status:
 
 ```bash
 sudo systemctl status 4pt-web
 sudo journalctl -u 4pt-web -f
 ```
 
-Beim Umstieg auf eine neue Programmversion `install-autostart.sh` erneut
-ausführen, damit der Service `4pt_web_v4.py` startet.
+When switching to a new program version, run `install-autostart.sh` again so that the service starts `4pt_web_v4.py`.
 
-### 5. Kalibrieren
+### 5. Calibrate
 
-In der Web-UI, in dieser Reihenfolge (Details in [`CHANGELOG.md`](CHANGELOG.md)
-und [`docs/HARDWARE.md`](docs/HARDWARE.md)):
+In the web UI, in this order (details in [`CHANGELOG.md`](CHANGELOG.md) and [`docs/HARDWARE.md`](docs/HARDWARE.md)):
 
-1. **Diagnostics → Check I²C / ADC speed** – sollte 400 kHz zeigen (setzt `setup.sh`).
-2. **Diagnostics → Run diagnostics** bei offenem Prüfkopf – Leckströme je Bereich.
-3. **Calibration → 1 PGA factors** – eine stabile Spannung von 0,05–0,23 V nötig
-   (z. B. R1 = R3 = 1 kΩ, R2 = 100 Ω), dann **Save**.
-4. **Calibration → 2 Zero** bei offenem Anschluss.
-5. **Calibration → 3 Range resistors** – Kette R1 = R3 = 100 Ω; R2 = 100 Ω für
-   den 100-Ω-Bereich, R2 = 1 kΩ für die anderen Bereiche. Wert eines
-   Präzisions-DMM (4-Leiter) eintragen, dann **Save**.
-6. **Calibration → 4 ADC input load** mit R2 ≈ 1 MΩ (Summe R1 + R2 + R3
-   eintragen), dann **Save** – die Bereiche werden mit dem gemessenen Modell neu berechnet.
-7. Kontrolle im Modus **Resistor validation** (Bereichs-Sweep; Spalten „Model“ und „Residual“).
+1. **Diagnostics → Check I²C / ADC speed** – should show 400 kHz (set by `setup.sh`).
+2. **Diagnostics → Run diagnostics** with the probe head open – leakage currents per range.
+3. **Calibration → 1 PGA factors** – needs a stable voltage of 0.05–0.23 V (e.g. R1 = R3 = 1 kΩ, R2 = 100 Ω), then **Save**.
+4. **Calibration → 2 Zero** with the connector open.
+5. **Calibration → 3 Range resistors** – chain R1 = R3 = 100 Ω; R2 = 100 Ω for the 100 Ω range, R2 = 1 kΩ for the other ranges. Enter the value from a precision DMM (four-wire), then **Save**.
+6. **Calibration → 4 ADC input load** with R2 ≈ 1 MΩ (enter the sum R1 + R2 + R3), then **Save** – the ranges are recalculated with the measured model.
+7. Check in the mode **Resistor validation** (range sweep; columns "Model" and "Residual").
 
-## Pi-Hotspot für mobiles Messgerät
+## Pi access point for mobile use
 
-Damit der Pi unabhängig von einem WLAN funktioniert, spannt er seinen
-eigenen Access Point auf:
+So that the Pi works independently of a Wi-Fi network, it opens its own access point:
 
 ```bash
-sudo nmcli device wifi hotspot ssid MessPi password "DEIN_PASSWORT" ifname wlan0
+sudo nmcli device wifi hotspot ssid MLC4P password "YOUR_PASSWORD" ifname wlan0
 sudo nmcli connection modify Hotspot connection.autoconnect yes
 sudo nmcli connection modify Hotspot connection.autoconnect-priority 100
 ```
 
-Pi ist dann unter `http://10.42.0.1:8000` erreichbar, sobald Tablet/Laptop
-mit `MessPi` verbunden ist.
+The Pi is then reachable at `http://10.42.0.1:8000` as soon as the tablet or laptop is connected to `MLC4P`.
 
-QR-Code für die Verbindung anzeigen:
+Show a QR code for the connection:
 
 ```bash
 sudo nmcli device wifi show-password
 ```
 
-## Konfiguration
+## Configuration
 
-Die meisten Einstellungen werden in der Web-UI gesetzt und gespeichert.
-Feste Vorgaben stehen oben in `4pt_web_v4.py`:
+Most settings are made and stored in the web UI. Fixed defaults are at the top of `4pt_web_v4.py`:
 
 ```python
-GPIO_MAP = {100: 17, 1000: 27, 10000: 22, 100000: 24}   # Bereich → BCM-Pin
-PROBE_HEADS = {"mlc4p": {"s_mm": 2.5}, "gp4test": {"s_mm": 1.5}}   # Prüfköpfe
+GPIO_MAP = {100: 17, 1000: 27, 10000: 22, 100000: 24}   # range → BCM pin
+PROBE_HEADS = {"mlc4p": {"s_mm": 2.5}, "gp4test": {"s_mm": 1.5}}   # probe heads
 DEFAULT_SETTINGS = {
-    "integration_s": 0.1,     # Messfenster je Kanal (ganze Netzperioden)
-    "offset_mode": "point",   # Sense-Nullmessung: "point", "periodic", "off"
-    "auto_ratio": 30.0,       # Auto-Bereich: R_shunt ≤ R_extern / 30
-    "adc_load_mode": "model", # ADC-Last an FORCE−: "model" oder "off"
+    "integration_s": 0.1,     # measurement window per channel (whole mains periods)
+    "offset_mode": "point",   # sense zero measurement: "point", "periodic", "off"
+    "auto_ratio": 30.0,       # auto-range: R_shunt ≤ R_external / 30
+    "adc_load_mode": "model", # ADC load at FORCE−: "model" or "off"
     ...
 }
-REFERENCE_INSTRUMENTS = {...}  # Referenz-DMM für die Validierung (Keithley 2100)
+REFERENCE_INSTRUMENTS = {...}  # reference DMM for the validation (Keithley 2100)
 ```
 
-Gespeicherte Dateien im Programmordner (geräteabhängig, nicht im Git):
+Files stored in the program folder (device-specific, not in git):
 
-| Datei                     | Inhalt                                              |
-|---------------------------|-----------------------------------------------------|
-| `calibration.json`        | Bereichswerte, PGA-Faktoren, ADC-Last, Nullabgleich |
-| `settings.json`           | Mess-Einstellungen, Geometrie, Validierungsangaben  |
-| `profiles.json`           | Probenprofile                                       |
-| `validation_results.json` | Ergebnisse des Validierungsmodus                    |
+| File                      | Content                                                 |
+|---------------------------|---------------------------------------------------------|
+| `calibration.json`        | Range values, PGA factors, ADC load, zero adjustment    |
+| `settings.json`           | Measurement settings, geometry, validation information  |
+| `profiles.json`           | Sample profiles                                         |
+| `validation_results.json` | Results of the validation mode                          |
 
-`calibration.json` aus Version 1–3 wird beim ersten Start übernommen und
-beim nächsten Speichern ins Format von Version 4 umgeschrieben. Die Bereiche
-müssen mit Version 4 neu kalibriert werden (Hinweis „recalibrate“ im Dialog);
-die PGA-Faktoren bleiben gültig.
+A `calibration.json` from versions 1–3 is taken over at the first start and rewritten in the version 4 format at the next save. The ranges must be recalibrated with version 4 (note "recalibrate" in the dialog); the PGA factors remain valid.
 
-## Architektur
+## Architecture
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
-│  Browser (Tablet/Laptop)                                          │
+│  Browser (tablet/laptop)                                          │
 │  ┌──────────────────┐  ┌──────────────────┐  ┌────────────────┐  │
-│  │  Live-Chart      │  │  Metric Tiles    │  │  Series Modal  │  │
-│  │  (Chart.js)      │  │  (R, R_s, σ)     │  │  + Stats       │  │
+│  │  Live chart      │  │  Metric tiles    │  │  Series modal  │  │
+│  │  (Chart.js)      │  │  (R, R_s, σ)     │  │  + stats       │  │
 │  └────────▲─────────┘  └────────▲─────────┘  └────────────────┘  │
 │           │                     │                                  │
-│        WebSocket           REST Calls                              │
+│        WebSocket           REST calls                              │
 │           │                     │                                  │
 └───────────┼─────────────────────┼──────────────────────────────────┘
             │                     │
 ┌───────────▼─────────────────────▼──────────────────────────────────┐
-│  FastAPI / uvicorn  (Port 8000)                                    │
+│  FastAPI / uvicorn  (port 8000)                                    │
 │  ┌─────────────────────────────────────────────────────────────┐   │
-│  │  MeasurementController (Thread)                              │   │
+│  │  MeasurementController (thread)                              │   │
 │  │   ├── take_single_measurement()                              │   │
-│  │   ├── Auto-Range, Auto-PGA                                   │   │
-│  │   ├── RollingStats (Mean/σ/CI₉₅)                             │   │
+│  │   ├── auto-range, auto-PGA                                   │   │
+│  │   ├── RollingStats (mean/σ/CI₉₅)                             │   │
 │  │   └── broadcast() → asyncio.Queue → WebSocket                │   │
 │  └────────┬────────────────────────────┬───────────────────────┘   │
 │           │                            │                            │
 │           ▼                            ▼                            │
-│   ADS1115 (I²C, Single-Shot)   GPIO (rpi-lgpio)                     │
+│   ADS1115 (I²C, single-shot)   GPIO (rpi-lgpio)                     │
 └─────────┬──────────────────────────────┬───────────────────────────┘
           │ I²C                          │ GPIO BCM 17/27/22/24
           ▼                              ▼
    ┌──────────────┐              ┌─────────────────┐
-   │   ADS1115    │              │  Range-Switch   │
+   │   ADS1115    │              │  Range switch   │
    │   (4 ch.)    │              │  100/1k/10k/100k│
    └──────┬───────┘              └────────┬────────┘
           └─────┬────────────────┬────────┘
                 ▼                ▼
-             Probe (4-Punkt-Konfiguration)
+             Probe (four-point configuration)
 ```
 
-## Tech Stack
+## Tech stack
 
-| Layer       | Technology                                       |
-|-------------|--------------------------------------------------|
-| Backend     | Python 3.11+, FastAPI, uvicorn, smbus, rpi-lgpio |
-| Frontend    | Vanilla JS, Chart.js (lokal serviert), CSS Grid  |
-| Transport   | REST (Kontrolle), WebSocket (Live-Stream)        |
-| Deployment  | systemd service, optionale NetworkManager-Hotspot|
+| Layer       | Technology                                        |
+|-------------|---------------------------------------------------|
+| Backend     | Python 3.11+, FastAPI, uvicorn, smbus, rpi-lgpio  |
+| Frontend    | Vanilla JS, Chart.js (served locally), CSS Grid   |
+| Transport   | REST (control), WebSocket (live stream)           |
+| Deployment  | systemd service, optional NetworkManager hotspot  |
 
-## Dokumentation
+## Documentation
 
-- [`docs/HARDWARE.md`](docs/HARDWARE.md) — Pinout, ADS1115-Beschaltung, Range-Mapping
-- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — Schritt-für-Schritt von frischem Pi-OS zu betriebsbereit
-- [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) — Häufige Probleme (GPIO-Konflikte, Trixie-Quirks, Captive Portal)
-- [`docs/API.md`](docs/API.md) — REST-Endpoints und WebSocket-Nachrichtenformat
-- [`CHANGELOG.md`](CHANGELOG.md) — Änderungen von Version 1 bis 4
+- [`docs/HARDWARE.md`](docs/HARDWARE.md) — pinout, ADS1115 wiring, range mapping
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — step by step from a fresh Pi OS to a working device
+- [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) — common problems (GPIO conflicts, Trixie quirks, captive portal)
+- [`docs/API.md`](docs/API.md) — REST endpoints and WebSocket message format
+- [`CHANGELOG.md`](CHANGELOG.md) — changes from version 1 to 4
 
 ## License
 
-MIT — siehe [`LICENSE`](LICENSE).
+MIT, see [`LICENSES/MIT.txt`](../../LICENSES/MIT.txt) and [`LICENSE.md`](../../LICENSE.md).
