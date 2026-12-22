@@ -1,6 +1,5 @@
 # MLC4P-System
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
 [![License: CERN-OHL-S-2.0](https://img.shields.io/badge/hardware-CERN--OHL--S--2.0-blue.svg)](LICENSES/CERN-OHL-S-2.0.txt)
 [![License: MIT](https://img.shields.io/badge/software-MIT-blue.svg)](LICENSES/MIT.txt)
 [![License: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
@@ -11,7 +10,7 @@ Open-source design files of the device described in the *HardwareX* article:
 
 > N. Schneider, J. Meyer, A. Fill, K.P. Birke, MLC4P-System: Modular, Low-Cost 4-Point Probe Measurement System, HardwareX (2026), *submitted*.
 
-The archived, citable release of these files is on Zenodo: <https://doi.org/10.5281/zenodo.XXXXXXX> *(added after the first release)*.
+The citable release `v1.0.0` of these files is archived on Zenodo; its DOI is assigned with the release.
 
 ![MLC4P-System inside a glovebox: the measurement unit next to the sample, the hand-held probe head on an electrode disc](docs/images/overview.jpg)
 
@@ -27,7 +26,7 @@ Mirrors the specifications table of the article.
 | **Closest commercial analog** | Ossila Four-Point Probe System T2001A5 |
 | **Open source license** | CERN-OHL-S-2.0 (hardware), MIT (software), CC BY 4.0 (documentation) |
 | **Cost of hardware** | approx. 216 € excl. VAT per unit; approx. 260 € for a single unit because the PCB is ordered in batches of five |
-| **Source file repository** | <https://doi.org/10.5281/zenodo.XXXXXXX> |
+| **Source file repository** | Zenodo archive of release `v1.0.0`; development version: <https://github.com/nicschn93/MLC4P> |
 
 ## What the device does
 

@@ -16,7 +16,8 @@ prints the finite-size corrected sheet resistances of the TCO cross-validation a
 | [`zib_cathodes/mlc4p/E1` … `E3`](zib_cathodes/mlc4p) | Series files exported by the MLC4P measurement software (one CSV per series, ten points each) for three free-standing zinc-ion battery cathodes (recorded 30 October 2026) |
 | [`zib_cathodes/commercial/`](zib_cathodes/commercial) | Readings of the commercial reference system on the same cathodes: original spreadsheet and a tidy CSV (`commercial_readings.csv`) |
 | [`scripts/evaluate.py`](scripts/evaluate.py) | Evaluation script |
-| `resistor_validation/` | *to be added:* validation export of the measurement electronics with reference resistors |
+
+The results of the check with reference resistors are listed in [`docs/validation.md`](../docs/validation.md); their raw data are not part of this folder.
 
 ## Instruments and conditions
 
