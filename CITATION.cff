@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this hardware or software, please cite the HardwareX article and this repository."
+message: "If you use this hardware or software, please cite the HardwareX article and this repository. Licenses: hardware CERN-OHL-S-2.0, software MIT, documentation and data CC BY 4.0 (see LICENSE.md)."
 title: "MLC4P-System: Modular, Low-Cost 4-Point Probe Measurement System"
 abstract: "Four-point probe measurements are the usual way to determine the sheet resistance and conductivity of thin films and are therefore also well suited for battery electrodes. 
 Commercial systems, however, start at around 2,500 €, are built as stationary laboratory stations and are difficult to adapt to new sample types. This rules them out where the sample 
@@ -30,10 +30,8 @@ authors:
     affiliation: "Institute for Photovoltaics (IPV), University of Stuttgart, Pfaffenwaldring 47, 70569 Stuttgart, Germany"
     orcid: "https://orcid.org/0000-0002-9679-2369"
 repository-code: "https://github.com/nicschn93/MLC4P/"
-license:
-  - CERN-OHL-S-2.0
-  - MIT
-  - CC-BY-4.0
+# Zenodo accepts a single license only; software (MIT) and documentation/data (CC-BY-4.0): see LICENSE.md
+license: CERN-OHL-S-2.0
 keywords:
   - open hardware
   - HardwareX
