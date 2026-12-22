@@ -15,4 +15,3 @@ Software (`software/`): Copyright (c) 2026 Nicolas Schneider, Jens Meyer; Univer
 ## Notes
 
 - Third-party components (libraries, footprints, symbols, 3D models) keep their original licenses. They are listed in [`docs/third_party.md`](docs/third_party.md).
-- If you choose different licenses, change this file, the license column in `README.md`, the SPDX headers in source files and the `license` field in `CITATION.cff`, and use the same licenses in the HardwareX design files table.

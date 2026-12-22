@@ -2,7 +2,9 @@
 
 All notable changes to the design files. Format based on [Keep a Changelog](https://keepachangelog.com), versioning per [SemVer](https://semver.org).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-22
+
+Initial release. Corresponds to the version described in the HardwareX article.
 
 ### Added
 - Measurement software v4.1 (`software/host/4pt_web_v4.py`) with installation scripts
@@ -27,7 +29,3 @@ All notable changes to the design files. Format based on [Keep a Changelog](http
   headers J1/J2 added, total 216.32 EUR excl. VAT.
 - Software documentation and change log translated to English.
 - `.gitignore` no longer excludes `data/`.
-
-## [1.0.0] - YYYY-MM-DD
-
-- Initial release. Corresponds to the version described in the HardwareX article.
