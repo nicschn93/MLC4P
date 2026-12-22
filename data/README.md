@@ -13,7 +13,7 @@ prints the finite-size corrected sheet resistances of the TCO cross-validation a
 | Path | Content |
 |---|---|
 | [`tco_cross_validation/sheet_resistance_individual.csv`](tco_cross_validation/sheet_resistance_individual.csv) | Individual sheet resistance values of two ITO and two FTO coated glass substrates, four device / probe-head combinations, three placements each (recorded 10 November 2026) |
-| [`zib_cathodes/mlc4p/E1` … `E3`](zib_cathodes/mlc4p) | Series files exported by the MLC4P measurement software (one CSV per series, ten points each) for three free-standing zinc-ion battery cathodes (recorded 30 October 2026) |
+| [`zib_cathodes/mlc4p/E1` … `E3`](zib_cathodes/mlc4p) | Series files exported by the MLC4P measurement software (one CSV per series, ten points each) for three free-standing zinc-ion battery cathodes (recorded 26 November 2026, see the note on time stamps) |
 | [`zib_cathodes/commercial/`](zib_cathodes/commercial) | Readings of the commercial reference system on the same cathodes: original spreadsheet and a tidy CSV (`commercial_readings.csv`) |
 | [`scripts/evaluate.py`](scripts/evaluate.py) | Evaluation script |
 
@@ -43,7 +43,7 @@ Notes on the files:
 - A second export of `E1/series_20261030_205148.csv` under another name was identical and has been left out.
 - A 10 s series of E2 (20261030_212121, marked as not to be used) and a series of E3 (20261030_213808) are not part of the evaluation in the article and are not included.
 - Line endings of the CSV files were normalised to LF by the repository settings; the content is unchanged.
-- The Raspberry Pi has no real-time clock; the time stamps are those of the device clock on the measurement day.
+- **Time stamps of the MLC4P series files:** the clock of the Raspberry Pi was not set before the cathode measurements. The date in the file names (30 October 2026) is wrong; the measurements were made on 26 November 2026, the same day as those with the commercial system. The device clock was behind by 26 days, 18 hours and 15 minutes, constant within 7 s over all 16 files (file name compared with the time of the download). The file names were left unchanged.
 
 **Commercial readings.** The spreadsheet lists ten readings per cathode. The instrument displays either the four-wire resistance V/I or the sheet resistance 4.532·V/I, and the spreadsheet column names do not always match the displayed quantity. `commercial_readings.csv` therefore assigns the quantity from the magnitude of the value (`displayed_quantity`) and converts all readings to `V_over_I_Ohm`. Consecutive readings form pairs with the same value within rounding (column `placement`, inferred from this pairing): the ten readings correspond to five placements of the probe head, each read twice.
 

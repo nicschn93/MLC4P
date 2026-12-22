@@ -7,8 +7,8 @@ E1,5,3,Resisitvity_Ohm,2.73,four_wire_resistance,2.7300
 E1,6,3,Sheet_Reistance,12.32,sheet_resistance,2.7182
 E1,7,4,Sheet_Reistance,12.08,sheet_resistance,2.6653
 E1,8,4,Resisitvity_Ohm,2.66,four_wire_resistance,2.6600
-E1,9,5,Sheet_Reistance,2.71,four_wire_resistance,2.7100
-E1,10,5,Resisitvity_Ohm,12.29,sheet_resistance,2.7116
+E1,9,5,Resisitvity_Ohm,2.71,four_wire_resistance,2.7100
+E1,10,5,Sheet_Reistance,12.29,sheet_resistance,2.7116
 E2,1,1,Sheet_Reistance,3.21,sheet_resistance,0.7082
 E2,2,1,Resisitvity_Ohm,0.71,four_wire_resistance,0.7100
 E2,3,2,Resisitvity_Ohm,0.61,four_wire_resistance,0.6100
