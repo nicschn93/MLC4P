@@ -6,7 +6,7 @@ on the Raspberry Pi 5.
 
 | Folder | Content |
 |---|---|
-| [`host/`](host) | Measurement software (FastAPI web server + browser UI): acquisition, auto-range, calibration, geometry correction, sample profiles, conductivity calculation. Current version: `4pt_web_v4.py` (v4.1) |
+| [`host/`](host) | Measurement software (FastAPI web server + browser UI): acquisition, auto-range, calibration, geometry correction, sample profiles, conductivity calculation. Current version: `4pt_web.py` (v4.1) |
 | [`host/docs/`](host/docs) | API reference, deployment, hardware wiring, troubleshooting |
 | [`host/legacy/`](host/legacy) | Earlier software versions (v2, v3), kept for traceability |
 

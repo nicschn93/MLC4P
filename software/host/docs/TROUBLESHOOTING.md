@@ -47,7 +47,7 @@ If it fails again, install with pip into the virtual environment (`setup.sh` doe
 RuntimeError: The GPIO channel has not been set up as an OUTPUT
 ```
 
-**Cause 1:** another Python instance holds the GPIO pins. Typical case: the script was started manually with `python 4pt_web_v4.py` (or an earlier version such as `4pt_web_v3.py`) and the service was enabled in addition.
+**Cause 1:** another Python instance holds the GPIO pins. Typical case: the script was started manually with `python 4pt_web.py` (or an earlier version such as `4pt_web_v3.py`) and the service was enabled in addition.
 
 **Solution:**
 
@@ -165,7 +165,7 @@ sudo systemctl stop 4pt-web
 sudo systemctl reset-failed 4pt-web
 # start manually and see the error directly:
 source ~/4pt-venv/bin/activate
-python ~/4pt/4pt_web_v4.py
+python ~/4pt/4pt_web.py
 ```
 
 ## Plot is empty / Chart.js does not load

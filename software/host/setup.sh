@@ -32,7 +32,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VENV_DIR="${VENV_DIR:-${HOME}/4pt-venv}"
 CHARTJS_VERSION="${CHARTJS_VERSION:-4.4.1}"   # getestete Version, nicht ohne Test ändern
 CHARTJS_URL="https://cdn.jsdelivr.net/npm/chart.js@${CHARTJS_VERSION}/dist/chart.umd.min.js"
-APP_SCRIPT="${APP_SCRIPT:-4pt_web_v4.py}"
+APP_SCRIPT="${APP_SCRIPT:-4pt_web.py}"
 # I²C-Takt: 400 kHz (ADS1115 Fast Mode) für mehr Wandlungen pro Messfenster;
 # 0 = kein Eintrag (Standardtakt 100 kHz)
 I2C_BAUDRATE="${I2C_BAUDRATE:-400000}"

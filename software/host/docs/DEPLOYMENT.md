@@ -62,7 +62,7 @@ sudo reboot
 ```bash
 source ~/4pt-venv/bin/activate
 cd ~/4pt
-python 4pt_web_v4.py
+python 4pt_web.py
 ```
 
 Find the IP address in another terminal:
@@ -190,17 +190,19 @@ If dependencies changed (`requirements.txt`):
 sudo systemctl restart 4pt-web
 ```
 
-### Switching to version 4 (`4pt_web_v4.py`)
+### Switching to version 4 (`4pt_web.py`)
+
+If version 4 is already installed under its former name `4pt_web_v4.py`, the service still points to that file. After updating, run `sudo ./install-autostart.sh` once; otherwise the service does not start. A new calibration is not necessary.
 
 From version 2 or 3 (I²C is already set up):
 
 ```bash
-cd ~/4pt                                      # copy 4pt_web_v4.py and the scripts here
+cd ~/4pt                                      # copy 4pt_web.py and the scripts here
 chmod +x setup.sh install-autostart.sh        # needed after copying from Windows
-sudo ./install-autostart.sh                   # the service now starts 4pt_web_v4.py
+sudo ./install-autostart.sh                   # the service now starts 4pt_web.py
 ```
 
-From version 1 (`4pt_web.py`), additionally beforehand:
+From version 1 (same file name `4pt_web.py`, which is overwritten), additionally beforehand:
 
 ```bash
 ./setup.sh                                    # sets, among other things, the I²C clock to 400 kHz

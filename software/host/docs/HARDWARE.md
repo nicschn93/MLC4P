@@ -36,7 +36,7 @@
 
 ## ADS1115 channel mapping
 
-| ADC pin | Net       | Measurement in `4pt_web_v4.py`                               |
+| ADC pin | Net       | Measurement in `4pt_web.py`                               |
 |---------|-----------|--------------------------------------------------------------|
 | AIN0    | SENSE+    | `probe`: AIN0 − AIN1 differential (voltage across the sample) |
 | AIN1    | SENSE−    |                                                              |

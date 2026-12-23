@@ -20,7 +20,7 @@ Gleichtaktspannung V_cm (Datenblatt-Impedanzen, Skalierung und V_cm aus dem Kali
 
 Start (Installation siehe README.md / setup.sh):
     source ~/4pt-venv/bin/activate
-    python 4pt_web_v4.py
+    python 4pt_web.py
     Browser: http://<pi-ip>:8000
 
 Ohne Hardware (oder mit MLC4P_SIM=1) läuft eine physikalische Simulation;

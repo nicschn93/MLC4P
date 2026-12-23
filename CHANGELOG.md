@@ -7,7 +7,7 @@ All notable changes to the design files. Format based on [Keep a Changelog](http
 Initial release. Corresponds to the version described in the HardwareX article.
 
 ### Added
-- Measurement software v4.1 (`software/host/4pt_web_v4.py`) with installation scripts
+- Measurement software v4.1 (`software/host/4pt_web.py`) with installation scripts
   (`setup.sh`, `install-autostart.sh`), dependencies (`requirements.txt`), documentation
   (`software/host/docs/`) and software changelog (`software/host/CHANGELOG.md`).
 - Earlier software versions v2 and v3 in `software/host/legacy/`.

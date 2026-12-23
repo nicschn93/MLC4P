@@ -60,7 +60,7 @@ Corresponds to the "Design files summary" table of the article.
 | `MLC4P.kicad_pro`, `MLC4P.kicad_sch`, `MLC4P.kicad_pcb` | KiCad 9 project of the measurement PCB | CERN-OHL-S-2.0 | [`hardware/pcb/kicad/`](hardware/pcb/kicad) |
 | `MLC4P_device_body`, `MLC4P_device_lid` | Enclosure CAD, STEP (AP214) and STL | CERN-OHL-S-2.0 | [`hardware/cad/step/`](hardware/cad/step), [`hardware/cad/stl/`](hardware/cad/stl) |
 | `MLC4P_probe_head_part_1`, `MLC4P_probe_head_part_2`, `MLC4P_probe_head_pin_plate` | Probe head CAD, STEP (AP214) and STL | CERN-OHL-S-2.0 | [`hardware/cad/step/`](hardware/cad/step), [`hardware/cad/stl/`](hardware/cad/stl) |
-| `4pt_web_v4.py` | Measurement software (Python source) | MIT | [`software/host/`](software/host) |
+| `4pt_web.py` | Measurement software (Python source) | MIT | [`software/host/`](software/host) |
 | `setup.sh`, `install-autostart.sh` | Installation scripts (shell) | MIT | [`software/host/`](software/host) |
 | `MLC4P_circuit-diagram.pdf`, `MLC4P_pcb_layout.pdf`, `4-pt-measurement.zip`, `jlcpcb_bom.csv`, `jlcpcb_positions.csv`, `MLC4P.step` | Schematic and fabrication files: PDF drawings, Gerber/drill files, assembly BOM and pick-and-place file, STEP model of the assembled board | CERN-OHL-S-2.0 | [`hardware/pcb/`](hardware/pcb) (`pdf/`, `gerber/`, `step/`) |
 | `BOM.csv` | Bill of materials (CSV) | CC BY 4.0 | [`bom/`](bom) |
