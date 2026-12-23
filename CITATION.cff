@@ -10,7 +10,7 @@ remaining deviations of the complete system came mainly from the custom probe he
 it measures the current through switchable shunt resistors, which keeps the electronics simple and inexpensive. Interchangeable probe heads connect through a standard circular connector, 
 and a browser interface over Wi-Fi handles measurement, geometry correction and data export, so the unit can be moved between laboratories and run inside a glovebox without a cable feedthrough."
 version: 1.0.0
-date-released: 2026-12-22
+date-released: 2026-12-23
 type: software
 authors:
   - family-names: "Schneider"
@@ -40,8 +40,9 @@ keywords:
   - electrical conductivity
   - battery electrodes
   - Raspberry Pi
-# Fill in after the first Zenodo release / after acceptance:
-# doi: 10.5281/zenodo.XXXXXXX
+# DOI of release v1.0.0:
+doi: 10.5281/zenodo.25559934
+# Fill in after acceptance:
 # preferred-citation:
 #   type: article
 #   authors:
