@@ -23,8 +23,8 @@ SERVICE_NAME="4pt-web"
 APP_USER="${SUDO_USER:-$USER}"
 APP_DIR="/home/${APP_USER}/4pt"
 VENV_DIR="/home/${APP_USER}/4pt-venv"
-SCRIPT_NAME="${SCRIPT_NAME:-4pt_web_v4.py}"
-# alle Programmversionen (4pt_web.py, 4pt_web_v2.py, 4pt_web_v3.py, 4pt_web_v4.py, …) – für das Beenden alter Instanzen
+SCRIPT_NAME="${SCRIPT_NAME:-4pt_web.py}"
+# aktueller und frühere Dateinamen (4pt_web.py, 4pt_web_v2.py bis 4pt_web_v4.py) – für das Beenden alter Instanzen
 SCRIPT_PATTERN="4pt_web(_v[0-9]+)?\.py"
 PORT=8000
 
@@ -151,7 +151,7 @@ systemctl enable "${SERVICE_NAME}.service" >/dev/null 2>&1
 
 # WICHTIG: alte manuelle Instanzen wegräumen, sonst hält die noch GPIO-Pins
 # und der Service crasht beim Start mit "GPIO not allocated".
-# Auch Instanzen der Vorversion (4pt_web.py) beenden, sonst hält sie die GPIO-Pins.
+# Auch Instanzen früherer Versionen (4pt_web_v2.py usw.) beenden, sonst hält sie die GPIO-Pins.
 if systemctl is-active --quiet "${SERVICE_NAME}.service"; then
     systemctl stop "${SERVICE_NAME}.service" || true
 fi

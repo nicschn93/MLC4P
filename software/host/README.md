@@ -2,7 +2,7 @@
 
 Browser-based measurement interface for the MLC4P four-point probe on a Raspberry Pi. Live plot, auto-range, measurement series with statistics, geometry correction, calibration, resistor validation and CSV export, all through a web front end without a display on the Pi.
 
-Program: `4pt_web_v4.py` (version 4, shown at the top of the interface). Changes since versions 1–3: see [`CHANGELOG.md`](CHANGELOG.md).
+Program: `4pt_web.py` (version 4, shown at the top of the interface). Changes since versions 1–3: see [`CHANGELOG.md`](CHANGELOG.md).
 
 Designed for **mobile measurements**: the Pi opens its own Wi-Fi access point, and a tablet or laptop connects to it and controls the measurement in the browser.
 
@@ -63,7 +63,7 @@ The script installs apt packages (ADS1115/GPIO drivers), creates a Python virtua
 
 ```bash
 source ~/4pt-venv/bin/activate
-python 4pt_web_v4.py
+python 4pt_web.py
 ```
 
 Open `http://<pi-ip>:8000` in a browser.
@@ -81,7 +81,7 @@ sudo systemctl status 4pt-web
 sudo journalctl -u 4pt-web -f
 ```
 
-When switching to a new program version, run `install-autostart.sh` again so that the service starts `4pt_web_v4.py`.
+When switching to a new program version, run `install-autostart.sh` again so that the service starts `4pt_web.py`.
 
 ### 5. Calibrate
 
@@ -115,7 +115,7 @@ sudo nmcli device wifi show-password
 
 ## Configuration
 
-Most settings are made and stored in the web UI. Fixed defaults are at the top of `4pt_web_v4.py`:
+Most settings are made and stored in the web UI. Fixed defaults are at the top of `4pt_web.py`:
 
 ```python
 GPIO_MAP = {100: 17, 1000: 27, 10000: 22, 100000: 24}   # range → BCM pin

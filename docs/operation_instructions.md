@@ -4,7 +4,7 @@ How to use the finished MLC4P-System. Corresponds to the "Operation instructions
 
 ## Start-up
 
-1. Connect the official Raspberry Pi 27 W USB-C power supply. The Raspberry Pi boots and the systemd service `4pt-web` starts the measurement software (`4pt_web_v4.py` in `~/4pt`).
+1. Connect the official Raspberry Pi 27 W USB-C power supply. The Raspberry Pi boots and the systemd service `4pt-web` starts the measurement software (`4pt_web.py` in `~/4pt`).
 2. Open the web interface in a browser:
    - LAN: set the computer to the static address 192.168.50.1 and open <http://192.168.50.2:8000>.
    - Wi-Fi: connect to the access point of the Raspberry Pi and open <http://10.42.0.1:8000>.

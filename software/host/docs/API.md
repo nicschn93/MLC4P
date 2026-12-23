@@ -1,4 +1,4 @@
-# API Reference (Version 4, `4pt_web_v4.py`)
+# API Reference (Version 4, `4pt_web.py`)
 
 ## REST Endpoints
 

@@ -12,7 +12,7 @@ Prints
      conductivity for the MLC4P-System and the commercial system, plus the scatter within and between series.
 
 Needs only the Python standard library (Python >= 3.8).
-The geometry correction functions are copied from software/host/4pt_web_v4.py (version 4.1).
+The geometry correction functions are copied from software/host/4pt_web.py (version 4.1).
 """
 import csv
 import glob
@@ -26,7 +26,7 @@ LN2 = math.log(2.0)
 C_IDEAL = math.pi / LN2  # 4.5324, infinite thin sheet
 
 
-# ---------------------------------------------------------------- geometry correction (from 4pt_web_v4.py)
+# ---------------------------------------------------------------- geometry correction (from 4pt_web.py)
 def _log_sinh(x):
     return x + math.log1p(-math.exp(-2.0 * x)) - LN2
 

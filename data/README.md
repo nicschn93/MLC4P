@@ -6,7 +6,7 @@ Raw and tabulated data behind the validation section of the HardwareX article, a
 python data/scripts/evaluate.py
 ```
 
-prints the finite-size corrected sheet resistances of the TCO cross-validation and the four-wire resistance, thickness-corrected sheet resistance and conductivity of the zinc-ion battery cathodes, for both instruments. The script needs only the Python standard library; its geometry correction is the one implemented in the measurement software (`software/host/4pt_web_v4.py`, version 4.1).
+prints the finite-size corrected sheet resistances of the TCO cross-validation and the four-wire resistance, thickness-corrected sheet resistance and conductivity of the zinc-ion battery cathodes, for both instruments. The script needs only the Python standard library; its geometry correction is the one implemented in the measurement software (`software/host/4pt_web.py`, version 4.1).
 
 ## Folder content
 

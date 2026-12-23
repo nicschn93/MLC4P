@@ -1,13 +1,15 @@
 # MLC4P measurement software – change log
 
-## Version 4.1 (`4pt_web_v4.py`, 30 October 2026)
+**File name:** the current program is `4pt_web.py`. Up to repository release v1.0.0 it was called `4pt_web_v4.py`; the content is the same. Versions 2 and 3 keep their file names in [`legacy/`](legacy/). Version 1 was also called `4pt_web.py` and is no longer part of the repository. The running version is shown at the top of the web UI.
+
+## Version 4.1 (`4pt_web.py`, 30 October 2026)
 
 | Change | Effect |
 |---|---|
 | ADC load fit only with the settings ±2.048 … ±0.256 V, without a common offset. ±4.096 and ±6.144 V are shown but not included in the fit; default duration 10 s per PGA setting | Measurement on the MLC4P of 30 October: the settings ±6.144/±4.096 V were ≈ 0.5 % (in the 100 kΩ range) off the model; their Z_cm is apparently lower than in the datasheet. The fit with offset in version 4.0 interpreted this as a common offset (−0.55 %) and therefore set the relevant load at ±0.512/±0.256 V 0.6 % too high. Without these settings: Z_diff = 1.077 ± 0.015 × datasheet, V_cm = 0.594 ± 0.013 V, χ² ≈ 0. This agrees with the independent fit of 29 October (1.077 / 0.589 V). ±4.096/±6.144 V are only used above 1.8 V, where the node is tied closely to the supply and the correction is small (simulation: residual error ≤ 0.06 %, e.g. R2 = 10 kΩ in the 100 kΩ range). |
 | Simulation: Z_cm of the settings ±6.144/±4.096 V × 0.7 (`MLC4P_SIM_ZC_HIGH`) | Test under the same conditions as on the device. |
 
-## Version 4.0 (`4pt_web_v4.py`)
+## Version 4.0 (`4pt_web.py`)
 
 Replaces version 3 (`4pt_web_v3.py`). Endpoints and CSV columns remain compatible. The calibration has to be repeated; the PGA factors remain valid.
 
