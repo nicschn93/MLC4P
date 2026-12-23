@@ -1,6 +1,6 @@
 # MLC4P measurement software – change log
 
-**File name:** the current program is `4pt_web.py`. Up to repository release v1.0.0 it was called `4pt_web_v4.py`; the content is the same. Versions 2 and 3 keep their file names in [`legacy/`](legacy/). Version 1 was also called `4pt_web.py` and is no longer part of the repository. The running version is shown at the top of the web UI.
+**File name:** the current program is `4pt_web.py`. During development, before repository release v1.0.0, it was called `4pt_web_v4.py`; the content is the same. Versions 2 and 3 keep their file names in [`legacy/`](legacy/). Version 1 was also called `4pt_web.py` and is no longer part of the repository. The running version is shown at the top of the web UI.
 
 ## Version 4.1 (`4pt_web.py`, 30 October 2026)
 

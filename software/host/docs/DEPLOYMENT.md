@@ -192,7 +192,7 @@ sudo systemctl restart 4pt-web
 
 ### Switching to version 4 (`4pt_web.py`)
 
-If version 4 is already installed under its former name `4pt_web_v4.py` (up to repository release v1.0.0), the service still points to that file. After updating, run `sudo ./install-autostart.sh` once; otherwise the service does not start. A new calibration is not necessary.
+If version 4 is already installed under its former name `4pt_web_v4.py`, the service still points to that file. After updating, run `sudo ./install-autostart.sh` once; otherwise the service does not start. A new calibration is not necessary.
 
 From version 2 or 3 (I²C is already set up):
 
