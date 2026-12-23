@@ -2,7 +2,7 @@
 
 All notable changes to the design files. Format based on [Keep a Changelog](https://keepachangelog.com), versioning per [SemVer](https://semver.org).
 
-## [1.0.0] - 2026-12-22
+## [1.0.0] - 2026-12-23
 
 Initial release. Corresponds to the version described in the HardwareX article.
 
